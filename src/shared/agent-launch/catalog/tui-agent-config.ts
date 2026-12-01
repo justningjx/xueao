@@ -56,6 +56,21 @@ const TUI_AGENT_CONFIG_SOURCE: Record<TuiAgent, TuiAgentConfigSource> = {
     detectCmdAliases: ['cbc'],
     promptInjectionMode: 'argv'
   },
+  // 雪獒: WorkBuddy Code is the product name for the same `codebuddy` CLI.
+  workbuddy: {
+    detectCmd: 'codebuddy',
+    detectCmdAliases: ['cbc'],
+    promptInjectionMode: 'argv'
+  },
+  // 雪獒: 千问办公 ships the Qoder CLI CN build as `qoderclicn`.
+  'qwen-office': {
+    detectCmd: 'qoderclicn',
+    detectCmdAliases: ['qodercli'],
+    promptInjectionMode: 'argv',
+    // Qoder asks to trust the folder on first launch; pre-writing the answer keeps that
+    // menu from swallowing the prompt the host pastes in.
+    preflightTrust: 'qoder-cn'
+  },
   openclaude: {
     detectCmd: 'openclaude',
     promptInjectionMode: 'argv',

@@ -120,6 +120,19 @@ export const AGENT_SESSION_SETUP_COMMANDS = [
     slashCommand: '/login',
     installCommand: 'npm install -g @tencent-ai/codebuddy-code'
   },
+  // 雪獒: WorkBuddy Code, the product name for the same `codebuddy` CLI.
+  {
+    agent: 'workbuddy',
+    loginCommand: ['codebuddy'],
+    slashCommand: '/login',
+    installCommand: 'npm install -g @tencent-ai/codebuddy-code'
+  },
+  // 雪獒: 千问办公 (QwenWork), whose CLI is the Qoder CLI China build.
+  {
+    agent: 'qwen-office',
+    loginCommand: ['qoderclicn', 'login'],
+    installCommand: 'npm install -g @qodercn-ai/qoderclicn'
+  },
   // An `agy` login signs in only chats on agy's own home (`system`); Orca's homes keep their own.
   {
     agent: 'antigravity',

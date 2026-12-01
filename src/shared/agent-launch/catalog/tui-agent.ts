@@ -30,6 +30,8 @@ export type TuiAgent =
   | 'kimi'
   | 'mistral-vibe'
   | 'qwen-code'
+  | 'workbuddy' // WorkBuddy Code (Tencent, `codebuddy` CLI)
+  | 'qwen-office' // 千问办公 QwenWork (Alibaba, `qoderclicn` CLI)
   | 'rovo' // Rovo Dev
   | 'hermes' // Hermes Agent
   | 'openclaw'
