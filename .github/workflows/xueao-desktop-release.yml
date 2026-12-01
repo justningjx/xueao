@@ -9,15 +9,6 @@ on:
         description: 'GitHub Release tag for these installers'
         required: true
         default: 'xueao-v1'
-      platform:
-        description: 'Which desktop platform to build'
-        required: false
-        default: 'all'
-        type: choice
-        options:
-          - all
-          - windows
-          - macos
   push:
     tags:
       - 'xueao-v*'
@@ -44,7 +35,6 @@ jobs:
           - os: macos-latest
             label: macos
             target: --mac
-        exclude: ${{ fromJSON(inputs.platform == 'windows' && '[{"label":"macos"}]' || inputs.platform == 'macos' && '[{"label":"windows"}]' || '[]') }}
     steps:
       - uses: actions/checkout@v4
 

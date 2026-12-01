@@ -1,0 +1,81 @@
+name: 雪獒 macOS Installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'GitHub Release tag for the macOS installer'
+        required: true
+        default: 'xueao-v1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xueao-macos-installer
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build macOS installer
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install mobile dependencies
+        run: pnpm -C mobile install --frozen-lockfile
+
+      - name: Build and package
+        run: |
+          pnpm run build
+          node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --mac --publish never
+
+      - name: List produced installers
+        run: ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xueao-macos
+          path: |
+            dist/*.dmg
+            dist/*.zip
+            dist/*.blockmap
+          if-no-files-found: error
+
+  release:
+    name: Publish macOS release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: xueao-macos
+          path: artifacts
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.release_tag }}
+          name: 雪獒桌面版 ${{ github.event.inputs.release_tag }}
+          body: |
+            Windows 与 macOS 安装包。由本仓库源码自动构建，未使用上游签名凭据。
+
+            - Windows：下载 `.exe` 安装程序；SmartScreen 可能提示“未知发布者”，选择“仍要运行”即可。
+            - macOS：下载 `.dmg`，打开后拖入应用程序；首次启动可在“系统设置 → 隐私与安全性”中允许。
+          files: |
+            artifacts/**/*.dmg
+            artifacts/**/*.zip
+            artifacts/**/*.blockmap
+          generate_release_notes: true
