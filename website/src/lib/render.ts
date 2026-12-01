@@ -30,6 +30,7 @@ const ICONS: Record<string, string> = {
 const PLUS = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`
 
 const GITHUB_URL = 'https://github.com/justningjx/xueao'
+const RELEASES_URL = `${GITHUB_URL}/releases/latest`
 
 /** The workspace sample shown in the console mock, per language. */
 const CONSOLE_SAMPLE: Record<Locale, { workspaces: { name: string; branch: string }[]; tasks: { title: string; agent: string; status: string; width: number }[] }> = {
@@ -188,7 +189,7 @@ export function renderPage(locale: Locale, pathPrefix: string): string {
     <h2 class="cta-title">${esc(t.cta.title)}</h2>
     <p class="cta-body">${esc(t.cta.body)}</p>
     <div class="cta-actions">
-      <a class="btn btn-primary btn-lg" href="${GITHUB_URL}" target="_blank" rel="noreferrer">${esc(t.cta.primary)}</a>
+      <a class="btn btn-primary btn-lg" href="${RELEASES_URL}" target="_blank" rel="noreferrer">${esc(t.cta.primary)}</a>
       <a class="btn btn-lg" href="${GITHUB_URL}" target="_blank" rel="noreferrer">${esc(t.cta.secondary)}</a>
     </div>
   </div>
