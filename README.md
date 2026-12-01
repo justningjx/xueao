@@ -10,6 +10,22 @@
 
 ---
 
+## 下载安装 / Downloads
+
+自动化构建产物见 **[GitHub Releases](https://github.com/justningjx/xueao/releases/latest)**。
+
+| 平台 | 安装包 | 备注 |
+|---|---|---|
+| Windows | `.exe` | 未签名，SmartScreen 提示时选择「仍要运行」 |
+| macOS | `.dmg` | 未公证，首次启动需在「隐私与安全性」中允许 |
+| Android | `.apk` | 调试签名，允许安装未知来源后可直接安装 |
+| 鸿蒙 HarmonyOS | 暂无原生 HAP | HarmonyOS NEXT 不再兼容 APK；原生包需要华为开发者签名证书 |
+
+> 鸿蒙说明：本项目上游没有 ArkTS 工程，无法在没有华为开发者账号与签名材料的情况下产出可安装的 `.hap`。
+> 如果使用 HarmonyOS 4 或更早版本，可直接安装上面的 Android APK。
+
+---
+
 ## 这是什么 / What this is
 
 **雪獒** 是一个开源的 AI 编排器。它的设计理念很简单：
