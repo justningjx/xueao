@@ -8,7 +8,7 @@ describe('workbuddy dialect', () => {
       _meta: { 'codebuddy.ai/toolName': 'Bash' }
     } as never
 
-    expect(WORKBUDDY_ACP_DIALECT.toolName(update)).toBe('Bash')
+    expect(WORKBUDDY_ACP_DIALECT.toolName!(update)).toBe('Bash')
   })
 
   it('drops the argument echo that arrives while a call is still streaming', () => {
@@ -18,7 +18,7 @@ describe('workbuddy dialect', () => {
       content: [{ type: 'content', content: { type: 'text', text: '{"path' } }]
     } as never
 
-    const normalized = WORKBUDDY_ACP_DIALECT.normalizeToolUpdate(update)
+    const normalized = WORKBUDDY_ACP_DIALECT.normalizeToolUpdate!(update)
 
     expect(normalized.content).toBeUndefined()
   })
@@ -36,7 +36,7 @@ describe('workbuddy dialect', () => {
       }
     } as never
 
-    const normalized = WORKBUDDY_ACP_DIALECT.normalizeToolUpdate(update)
+    const normalized = WORKBUDDY_ACP_DIALECT.normalizeToolUpdate!(update)
 
     expect(normalized.rawOutput).toEqual({ stdout: 'hello', stderr: 'warn', exitCode: 0 })
   })
@@ -54,7 +54,7 @@ describe('workbuddy dialect', () => {
       }
     } as never
 
-    const normalized = WORKBUDDY_ACP_DIALECT.normalizeToolUpdate(update)
+    const normalized = WORKBUDDY_ACP_DIALECT.normalizeToolUpdate!(update)
 
     expect(normalized.status).toBe('failed')
     expect(normalized.rawOutput).toEqual({ stdout: '', stderr: 'boom', exitCode: 1 })
@@ -73,7 +73,7 @@ describe('workbuddy dialect', () => {
       }
     } as never
 
-    const normalized = WORKBUDDY_ACP_DIALECT.normalizeToolUpdate(update)
+    const normalized = WORKBUDDY_ACP_DIALECT.normalizeToolUpdate!(update)
 
     // The placeholder is not a stream; an empty stderr is left out entirely.
     expect(normalized.rawOutput).toEqual({ stdout: '', exitCode: 0 })

@@ -59,8 +59,7 @@ export const QWEN_OFFICE_LAUNCH_SPEC: AcpLaunchSpec = {
     values: {
       ask: 'default',
       'accept-edits': 'acceptEdits',
-      'full-access': 'bypassPermissions',
-      plan: 'plan'
+      'full-access': 'bypassPermissions'
     }
   },
   // The model list arrives with the session, so no listing session is needed.

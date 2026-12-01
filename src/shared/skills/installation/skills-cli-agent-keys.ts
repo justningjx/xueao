@@ -49,5 +49,7 @@ export const SKILLS_CLI_AGENT_KEY_BY_TUI_AGENT = {
   zcode: 'zcode',
   // DSH uses Cordis plugins rather than a skills --agent target.
   dsh: null,
-  jcode: null
+  jcode: null,
+  workbuddy: 'codebuddy',
+  'qwen-office': 'qwen-code'
 } satisfies Record<TuiAgent, string | null>

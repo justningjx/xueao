@@ -10,7 +10,6 @@
  * so each launch rewrites that file with the current text.
  */
 
-import { join } from 'node:path'
 import { writeFolderContextFile } from '../acp/launch/acp-folder-context-file'
 import type { AcpInstructionsDelivery } from '../acp/launch/acp-instructions'
 

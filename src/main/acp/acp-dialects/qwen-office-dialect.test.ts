@@ -9,7 +9,7 @@ describe('qwen-office dialect', () => {
       _meta: { qoder: { toolName: 'Bash' } }
     } as never
 
-    expect(QWEN_OFFICE_ACP_DIALECT.toolName(update)).toBe('Bash')
+    expect(QWEN_OFFICE_ACP_DIALECT.toolName!(update)).toBe('Bash')
   })
 
   it('drops the argument echo that arrives while a call is still streaming', () => {
@@ -19,7 +19,7 @@ describe('qwen-office dialect', () => {
       content: [{ type: 'content', content: { type: 'text', text: '{"comm' } }]
     } as never
 
-    const normalized = QWEN_OFFICE_ACP_DIALECT.normalizeToolUpdate(update)
+    const normalized = QWEN_OFFICE_ACP_DIALECT.normalizeToolUpdate!(update)
 
     expect(normalized.content).toBeUndefined()
   })
@@ -30,7 +30,7 @@ describe('qwen-office dialect', () => {
       _meta: { qoder: { terminal_output: { data: 'building...\n' } } }
     } as never
 
-    const normalized = QWEN_OFFICE_ACP_DIALECT.normalizeToolUpdate(update)
+    const normalized = QWEN_OFFICE_ACP_DIALECT.normalizeToolUpdate!(update)
 
     expect(normalized.rawOutput).toEqual({ stdout: 'building...\n' })
   })
@@ -42,7 +42,7 @@ describe('qwen-office dialect', () => {
       _meta: { qoder: { terminal_exit: { exitCode: 0 } } }
     } as never
 
-    const normalized = QWEN_OFFICE_ACP_DIALECT.normalizeToolUpdate(update)
+    const normalized = QWEN_OFFICE_ACP_DIALECT.normalizeToolUpdate!(update)
 
     expect(normalized.rawOutput).toEqual({ stdout: 'all good', exitCode: 0 })
   })
@@ -50,14 +50,14 @@ describe('qwen-office dialect', () => {
   it('treats a completed call without an exit frame as a success of unknown code', () => {
     const update = { status: 'completed', rawOutput: 'done' } as never
 
-    const normalized = QWEN_OFFICE_ACP_DIALECT.normalizeToolUpdate(update)
+    const normalized = QWEN_OFFICE_ACP_DIALECT.normalizeToolUpdate!(update)
 
     expect(normalized.status).toBe('completed')
     expect(normalized.rawOutput).toEqual({ stdout: 'done' })
   })
 
   it('withholds the commands that would empty the session', () => {
-    expect(QWEN_OFFICE_ACP_DIALECT.withheldCommands).toContain('clear')
-    expect(QWEN_OFFICE_ACP_DIALECT.withheldCommands).toContain('new')
+    expect(QWEN_OFFICE_ACP_DIALECT.withheldCommands!).toContain('clear')
+    expect(QWEN_OFFICE_ACP_DIALECT.withheldCommands!).toContain('new')
   })
 })
