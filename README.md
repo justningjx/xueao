@@ -6,6 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Powered by Orca](https://img.shields.io/badge/powered%20by-Orca-111111.svg)](https://github.com/stablyai/orca)
+[![Deploy with Vercel](https://img.shields.io/badge/Deploy-Vercel-black)](https://vercel.com/new/clone?repository-url=https://github.com/justningjx/xueao)
 
 ---
 
@@ -171,6 +172,52 @@ cd website
 node src/build.mjs
 # 输出到 website/public/{zh,en}/index.html
 ```
+
+---
+
+## 官网部署 / Deploying the site
+
+网站是纯静态的，根目录的 `vercel.json` 已经配好，**Deploy 按钮点一下就能上线**，无需在
+控制台做任何设置：
+
+> **[![Deploy with Vercel](https://img.shields.io/badge/Deploy-Vercel-black)](https://vercel.com/new/clone?repository-url=https://github.com/justningjx/xueao)**
+
+The site is static and `vercel.json` is already configured, so the button above deploys it
+with no dashboard setup.
+
+### 命令行 / From the command line
+
+```bash
+# 克隆后直接部署（vercel.json 会被自动读取）
+git clone https://github.com/justningjx/xueao.git
+cd xueao
+npx vercel deploy --prod --yes
+```
+
+### 不想装依赖时的捷径 / Skipping the build
+
+`website/public/` 里已经是构建好的产物，可以直接当成静态目录发布：
+
+```bash
+npx vercel deploy --prod --yes --cwd website/public
+```
+
+### 本地预览 / Previewing locally
+
+```bash
+cd website
+npm run build      # 构建到 website/public
+npx serve public   # 或任意静态服务器
+```
+
+### 配置说明 / How it is wired
+
+| | |
+|---|---|
+| 构建命令 | `node --experimental-strip-types website/src/build.mjs` |
+| 输出目录 | `website/public` |
+| 依赖 | 无。构建脚本只用 Node 内置模块，`installCommand` 被显式跳过 |
+| Node | 22.x（在 `vercel.json` 的 `engines` 里指定） |
 
 ---
 

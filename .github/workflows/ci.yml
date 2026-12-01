@@ -18,7 +18,7 @@ jobs:
           node-version: 22
 
       - name: Build the site
-        run: node website/src/build.mjs
+        run: node --experimental-strip-types website/src/build.mjs
 
       - name: Check the site is up to date
         run: |

@@ -9,7 +9,7 @@
  *   node src/build.mjs
  */
 
-import { mkdir, writeFile, readFile, copyFile } from 'node:fs/promises'
+import { mkdir, writeFile, readFile, copyFile, rm } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -19,11 +19,14 @@ const here = dirname(fileURLToPath(import.meta.url))
 const siteRoot = join(here, '..')
 const publicDir = join(siteRoot, 'public')
 
+// Start from an empty output directory, so a removed page cannot linger in the build.
+await rm(publicDir, { recursive: true, force: true })
 await mkdir(join(publicDir, 'zh'), { recursive: true })
 await mkdir(join(publicDir, 'en'), { recursive: true })
 
 // The stylesheet is shared by both locales.
 await copyFile(join(siteRoot, 'src', 'app', 'globals.css'), join(publicDir, 'globals.css'))
+await copyFile(join(siteRoot, 'src', 'favicon.svg'), join(publicDir, 'favicon.svg'))
 
 await writeFile(join(publicDir, 'zh', 'index.html'), renderPage('zh', '/zh'), 'utf8')
 await writeFile(join(publicDir, 'en', 'index.html'), renderPage('en', '/en'), 'utf8')

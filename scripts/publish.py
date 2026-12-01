@@ -19,6 +19,7 @@ import json
 import os
 import ssl
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -78,19 +79,29 @@ def request(method: str, url: str, token: str, payload=None, raw=False):
     req.add_header("User-Agent", "xueao-publish")
     if data:
         req.add_header("Content-Type", "application/json")
-    try:
-        with urllib.request.urlopen(req, timeout=60, context=SSL_CONTEXT) as response:
-            body = response.read()
-            return body if raw else (json.loads(body) if body else {})
-    except urllib.error.HTTPError as error:
-        detail = error.read().decode("utf-8", "replace")
+
+    # A slow link makes the TLS handshake time out now and then; a retry clears it.
+    # Only the transport is retried, never a request GitHub rejected on its merits.
+    attempts = 4
+    for attempt in range(1, attempts + 1):
         try:
-            message = json.loads(detail).get("message", detail)
-        except json.JSONDecodeError:
-            message = detail
-        raise GitHubError(f"{method} {url} -> {error.code}: {message}") from error
-    except urllib.error.URLError as error:
-        raise GitHubError(f"{method} {url} -> {error.reason}") from error
+            with urllib.request.urlopen(req, timeout=90, context=SSL_CONTEXT) as response:
+                body = response.read()
+                return body if raw else (json.loads(body) if body else {})
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode("utf-8", "replace")
+            try:
+                message = json.loads(detail).get("message", detail)
+            except json.JSONDecodeError:
+                message = detail
+            raise GitHubError(f"{method} {url} -> {error.code}: {message}") from error
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            reason = getattr(error, "reason", error)
+            if attempt == attempts:
+                raise GitHubError(f"{method} {url} -> {reason}") from error
+            wait = 2 * attempt
+            print(f"    {reason}; retrying in {wait}s ({attempt}/{attempts})")
+            time.sleep(wait)
 
 
 def collect_files(root: Path):

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "engines": {
+    "node": "22.x"
+  },
+  "installCommand": "echo 'the site build has no dependencies to install'",
+  "buildCommand": "node --experimental-strip-types website/src/build.mjs",
+  "outputDirectory": "website/public",
+  "cleanUrls": true
+}
