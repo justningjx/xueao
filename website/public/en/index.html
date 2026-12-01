@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Xueao — The open-source AI orchestrator</title>
+<meta name="description" content="Every agent is an independent worker. Xueao gives each one its own git worktree, and you steer them all from a single central console where every task is visible at a glance." />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/globals.css" />
+<link rel="alternate" hreflang="x-default" href="/zh/" />
+<link rel="alternate" hreflang="en" href="/en/" />
+<link rel="alternate" hreflang="zh" href="/zh/" />
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <rect x="1" y="1" width="22" height="22" rx="6" fill="#101418" stroke="rgba(255,255,255,0.14)"/>
+  <path d="M6.5 9.2 9 5.6l1.9 2.4M17.5 9.2 15 5.6l-1.9 2.4" stroke="#5b9dff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6.6 11.4c0 3.1 2.4 5.4 5.4 5.4s5.4-2.3 5.4-5.4c0-1.5-.6-2.6-1.6-2.6-1 0-1.4.7-2.6.7h-2.4c-1.2 0-1.6-.7-2.6-.7-1 0-1.6 1.1-1.6 2.6Z" fill="#dce8f7" stroke="#5b9dff" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="10" cy="13.6" r="1" fill="#0a0a0a"/>
+  <circle cx="14" cy="13.6" r="1" fill="#0a0a0a"/>
+  <path d="M11.2 16.1h1.6" stroke="#0a0a0a" stroke-width="1" stroke-linecap="round"/>
+</svg><span>Xueao</span></a>
+    <div class="nav-links">
+      <a href="/en/#agents">Agents</a>
+      <a href="/en/#features">Docs</a>
+      <a href="/en/#start">Download</a>
+    </div>
+    <div class="nav-right">
+      <a class="btn btn-ghost" href="https://github.com/justningjx/xueao" target="_blank" rel="noreferrer">GitHub</a>
+      <a class="lang-switch" href="/zh/" hreflang="zh">中文</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-inner">
+    <span class="eyebrow">Open-source AI orchestrator</span>
+    <h1 class="hero-title">Let multiple AI coding agents work in parallel, each in its own isolated workspace</h1>
+    <p class="hero-sub">Every agent is an independent worker. Xueao gives each one its own git worktree, and you steer them all from a single central console where every task is visible at a glance.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="/en/#start">Get started</a>
+      <a class="btn btn-lg" href="https://github.com/justningjx/xueao" target="_blank" rel="noreferrer">View on GitHub</a>
+    </div>
+    <p class="hero-note">Free and open source · Works with WorkBuddy, QwenWork and other CN agents · macOS / Windows / Linux</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-value">20+</div><div class="stat-label">Supported agents</div></div>
+      <div class="stat"><div class="stat-value">100%</div><div class="stat-label">Open source (MIT)</div></div>
+      <div class="stat"><div class="stat-value">1</div><div class="stat-label">Central console</div></div>
+      <div class="stat"><div class="stat-value">∞</div><div class="stat-label">Parallel workspaces</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="agents">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Your whole AI toolchain, running in parallel</h2>
+      <p class="section-sub">Xueao is not tied to any vendor. Install a CLI, sign in, and it is ready to be queued in the console.</p>
+    </div>
+    <div class="agent-groups">
+      <div class="agent-group">
+        <h3 class="agent-group-title">China-made agents</h3>
+        <div class="agent-list">
+          <div class="agent-row"><span class="agent-name">WorkBuddy Code</span><span class="agent-note">Tencent · codebuddy CLI</span></div>
+          <div class="agent-row"><span class="agent-name">QwenWork</span><span class="agent-note">Alibaba · qoderclicn CLI</span></div>
+          <div class="agent-row"><span class="agent-name">Qwen Code</span><span class="agent-note">Alibaba · qwen CLI</span></div>
+          <div class="agent-row"><span class="agent-name">Kimi Code</span><span class="agent-note">Moonshot · kimi CLI</span></div>
+          <div class="agent-row"><span class="agent-name">ZCode</span><span class="agent-note">Zhipu · zcode CLI</span></div>
+          <div class="agent-row"><span class="agent-name">DeepSeek</span><span class="agent-note">DeepSeek · dsh CLI</span></div>
+        </div>
+      </div>
+      <div class="agent-group">
+        <h3 class="agent-group-title">Global agents</h3>
+        <div class="agent-list">
+          <div class="agent-row"><span class="agent-name">Claude Code</span><span class="agent-note">Anthropic</span></div>
+          <div class="agent-row"><span class="agent-name">Codex</span><span class="agent-note">OpenAI</span></div>
+          <div class="agent-row"><span class="agent-name">Cursor</span><span class="agent-note">Cursor CLI</span></div>
+          <div class="agent-row"><span class="agent-name">OpenCode</span><span class="agent-note">SST</span></div>
+          <div class="agent-row"><span class="agent-name">Grok</span><span class="agent-note">xAI</span></div>
+          <div class="agent-row"><span class="agent-name">Gemini CLI</span><span class="agent-note">Google</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="footnote">Only requires the matching CLI to be installed and signed in. Xueao talks to it over ACP and changes none of your configuration.</p>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">A console built for parallelism</h2>
+      <p class="section-sub">Not one more terminal tab — a dispatch desk that keeps every worker in sight.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 11h18"/></svg></div>
+        <h3 class="feature-title">A workspace per worker</h3>
+        <p class="feature-body">Each agent gets its own git worktree. Nobody trips over anybody else’s code while they work.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M7 8 3 12l4 4"/><path d="m17 8 4 4-4 4"/></svg></div>
+        <h3 class="feature-title">Compare results together</h3>
+        <p class="feature-body">Every task’s output, diff and terminal log lands in one view, so the best approach is obvious at a glance.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/></svg></div>
+        <h3 class="feature-title">Chat or terminal</h3>
+        <p class="feature-body">Talk to an agent like you would in an IDE, or take over its terminal and drive it by hand.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="9" r="2.4"/><path d="M6 8.4v7.2"/><path d="M8.4 6h5.2A2.4 2.4 0 0 1 16 8.4v.2"/></svg></div>
+        <h3 class="feature-title">Git done properly</h3>
+        <p class="feature-body">Branches, commits and diffs are built in. Review what the agent changed, then merge what you want.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4"/><rect x="6" y="7" width="12" height="6" rx="1.6"/><path d="M12 13v3a4 4 0 0 0 4 4"/></svg></div>
+        <h3 class="feature-title">Extensible</h3>
+        <p class="feature-body">Themes, editors, panels and language packs can all be installed into Xueao as plugins.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.5 5.5h3"/><path d="M10.8 18.5h2.4"/></svg></div>
+        <h3 class="feature-title">Runs anywhere</h3>
+        <p class="feature-body">A mobile companion keeps you in the loop, so you can check progress or hand out work on the go.</p>
+      </div>
+    </div>
+
+    <div class="console">
+      <div class="console-bar">
+        <span class="console-dot"></span><span class="console-dot"></span><span class="console-dot"></span>
+        <span class="console-title">Xueao · Central console</span>
+      </div>
+      <div class="console-body">
+        <div class="console-side">
+          <h4 class="console-side-title">Workspaces</h4>
+          <div class="console-workspace active">acme-web<span class="branch">feature/checkout-v2</span></div>
+          <div class="console-workspace">acme-api<span class="branch">fix/eu-promo</span></div>
+          <div class="console-workspace">acme-docs<span class="branch">chore/readme</span></div>
+        </div>
+        <div class="console-main">
+          <div class="console-task">
+            <div class="console-task-head">
+              <span class="console-task-title">Tighten address validation</span>
+              <span class="console-agent">WorkBuddy Code</span>
+            </div>
+            <div class="console-status">Running · 3 files changed</div>
+            <div class="console-bar-track"><div class="console-bar-fill" style="width:62%"></div></div>
+          </div>
+          <div class="console-task">
+            <div class="console-task-head">
+              <span class="console-task-title">Fix EU promo skipping tax</span>
+              <span class="console-agent">QwenWork</span>
+            </div>
+            <div class="console-status">Running · running tests</div>
+            <div class="console-bar-track"><div class="console-bar-fill" style="width:38%"></div></div>
+          </div>
+          <div class="console-task">
+            <div class="console-task-head">
+              <span class="console-task-title">Write the integration docs</span>
+              <span class="console-agent">Qwen Code</span>
+            </div>
+            <div class="console-status">Done · awaiting review</div>
+            <div class="console-bar-track"><div class="console-bar-fill" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="start">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Up in three steps</h2>
+      <p class="section-sub">Install the CLI, sign in, and let Xueao take it from there.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3 class="step-title">Install and sign in your agents</h3>
+        <p class="step-body">Set up codebuddy, qoderclicn, claude or codex and sign in with your own account — your own subscription covers the usage.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3 class="step-title">Hand out the work</h3>
+        <p class="step-body">Describe the task in the console. Xueao spins up an isolated worktree per task and dispatches it to the right agent.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3 class="step-title">Review everything together</h3>
+        <p class="step-body">Every agent reports back to the same place. Compare the outputs, pick the winner and merge it in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container cta">
+    <h2 class="cta-title">Stop juggling terminal tabs</h2>
+    <p class="cta-body">Xueao is free, open source, and ready to install today.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary btn-lg" href="https://github.com/justningjx/xueao" target="_blank" rel="noreferrer">Download Xueao</a>
+      <a class="btn btn-lg" href="https://github.com/justningjx/xueao" target="_blank" rel="noreferrer">Star on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" type="button">What is Xueao?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Xueao is an open-source AI orchestrator. It runs multiple AI coding agents in parallel, each in its own isolated git worktree, and brings every result to one central console to review and compare.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">How is it different from an IDE?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>IDEs are built for one person typing. Xueao is built for many people working at once — each agent is an independent worker with its own workspace, and you coordinate from the middle.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Which agents are supported?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Any CLI that speaks ACP (Agent Client Protocol). That currently includes Claude Code, Codex, Cursor, OpenCode, Grok, WorkBuddy Code, QwenWork, Qwen Code, Kimi Code, ZCode and more.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Do I need a subscription for a specific model?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Just your own. Xueao simply launches the CLI already signed in on your machine, so the usage is billed to your account. Xueao itself charges nothing.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">How do the git worktrees isolate work?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Xueao creates a separate directory and branch per task with git worktree. Agents editing code at the same time never overwrite each other, and you decide what to merge afterwards.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Is it free and open source?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Yes — MIT licensed and completely free. The code is on GitHub; issues and pull requests are welcome.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <rect x="1" y="1" width="22" height="22" rx="6" fill="#101418" stroke="rgba(255,255,255,0.14)"/>
+  <path d="M6.5 9.2 9 5.6l1.9 2.4M17.5 9.2 15 5.6l-1.9 2.4" stroke="#5b9dff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6.6 11.4c0 3.1 2.4 5.4 5.4 5.4s5.4-2.3 5.4-5.4c0-1.5-.6-2.6-1.6-2.6-1 0-1.4.7-2.6.7h-2.4c-1.2 0-1.6-.7-2.6-.7-1 0-1.6 1.1-1.6 2.6Z" fill="#dce8f7" stroke="#5b9dff" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="10" cy="13.6" r="1" fill="#0a0a0a"/>
+  <circle cx="14" cy="13.6" r="1" fill="#0a0a0a"/>
+  <path d="M11.2 16.1h1.6" stroke="#0a0a0a" stroke-width="1" stroke-linecap="round"/>
+</svg><span>Xueao</span></a>
+        <p class="footer-tagline">An open-source AI orchestrator. Run many AI agents in parallel, review the results in one place.</p>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Product</h4>
+        <div class="footer-links">
+          <a href="/en/#agents">Agents</a>
+          <a href="/en/#features">Docs</a>
+          <a href="/en/#start">Download</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Resources</h4>
+        <div class="footer-links">
+          <a href="https://github.com/justningjx/xueao" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/justningjx/xueao/issues" target="_blank" rel="noreferrer">Issues</a>
+          <a href="https://github.com/justningjx/xueao/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT licensed · Open source</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Xueao 雪獒 · Built on Orca</span>
+      <span>MIT licensed · Open source</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(function (button) {
+  button.addEventListener('click', function () {
+    button.parentElement.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>

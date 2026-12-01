@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  site:
+    name: Bilingual site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the site
+        run: node website/src/build.mjs
+
+      - name: Check the site is up to date
+        run: |
+          if [ -n "$(git status --porcelain website/public)" ]; then
+            echo "::error::website/public is out of date. Run 'npm run site:build' and commit."
+            git --no-pager diff --stat website/public
+            exit 1
+          fi
+
+  dialects:
+    name: Agent dialects
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run the dialect tests
+        run: node --import=./scripts/register-ts.mjs scripts/run-dialect-tests.mjs

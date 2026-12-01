@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>雪獒 — 开源的 AI 编排器</title>
+<meta name="description" content="每个 AI 都是一个独立的「工人」，雪獒给它分配单独的 git worktree。你坐在中央控制台统一调度，所有任务的进度一目了然。" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/globals.css" />
+<link rel="alternate" hreflang="x-default" href="/en/" />
+<link rel="alternate" hreflang="en" href="/en/" />
+<link rel="alternate" hreflang="zh" href="/zh/" />
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/zh/"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <rect x="1" y="1" width="22" height="22" rx="6" fill="#101418" stroke="rgba(255,255,255,0.14)"/>
+  <path d="M6.5 9.2 9 5.6l1.9 2.4M17.5 9.2 15 5.6l-1.9 2.4" stroke="#5b9dff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6.6 11.4c0 3.1 2.4 5.4 5.4 5.4s5.4-2.3 5.4-5.4c0-1.5-.6-2.6-1.6-2.6-1 0-1.4.7-2.6.7h-2.4c-1.2 0-1.6-.7-2.6-.7-1 0-1.6 1.1-1.6 2.6Z" fill="#dce8f7" stroke="#5b9dff" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="10" cy="13.6" r="1" fill="#0a0a0a"/>
+  <circle cx="14" cy="13.6" r="1" fill="#0a0a0a"/>
+  <path d="M11.2 16.1h1.6" stroke="#0a0a0a" stroke-width="1" stroke-linecap="round"/>
+</svg><span>雪獒</span></a>
+    <div class="nav-links">
+      <a href="/zh/#agents">支持的 AI</a>
+      <a href="/zh/#features">文档</a>
+      <a href="/zh/#start">下载</a>
+    </div>
+    <div class="nav-right">
+      <a class="btn btn-ghost" href="https://github.com/justningjx/xueao" target="_blank" rel="noreferrer">GitHub</a>
+      <a class="lang-switch" href="/en/" hreflang="en">English</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-inner">
+    <span class="eyebrow">开源 AI 编排器</span>
+    <h1 class="hero-title">让多个 AI 编程助手在隔离的工作区里并行干活</h1>
+    <p class="hero-sub">每个 AI 都是一个独立的「工人」，雪獒给它分配单独的 git worktree。你坐在中央控制台统一调度，所有任务的进度一目了然。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="/zh/#start">立即开始</a>
+      <a class="btn btn-lg" href="https://github.com/justningjx/xueao" target="_blank" rel="noreferrer">查看 GitHub</a>
+    </div>
+    <p class="hero-note">免费开源 · 支持 WorkBuddy、千问办公等国产 AI · macOS / Windows / Linux</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-value">20+</div><div class="stat-label">支持 AI 助手</div></div>
+      <div class="stat"><div class="stat-value">100%</div><div class="stat-label">开源（MIT）</div></div>
+      <div class="stat"><div class="stat-value">1</div><div class="stat-label">中央控制台</div></div>
+      <div class="stat"><div class="stat-value">∞</div><div class="stat-label">并行工作区</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="agents">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">你的 AI 工具链，都可以在这里并行</h2>
+      <p class="section-sub">雪獒不绑定任何一家厂商。装好哪个 CLI，就能在控制台里把它排进队列。</p>
+    </div>
+    <div class="agent-groups">
+      <div class="agent-group">
+        <h3 class="agent-group-title">国产 AI</h3>
+        <div class="agent-list">
+          <div class="agent-row"><span class="agent-name">WorkBuddy Code</span><span class="agent-note">腾讯 · codebuddy CLI</span></div>
+          <div class="agent-row"><span class="agent-name">千问办公 QwenWork</span><span class="agent-note">阿里 · qoderclicn CLI</span></div>
+          <div class="agent-row"><span class="agent-name">通义千问</span><span class="agent-note">阿里 · qwen CLI</span></div>
+          <div class="agent-row"><span class="agent-name">Kimi Code</span><span class="agent-note">月之暗面 · kimi CLI</span></div>
+          <div class="agent-row"><span class="agent-name">ZCode</span><span class="agent-note">智谱 · zcode CLI</span></div>
+          <div class="agent-row"><span class="agent-name">DeepSeek</span><span class="agent-note">深度求索 · dsh CLI</span></div>
+        </div>
+      </div>
+      <div class="agent-group">
+        <h3 class="agent-group-title">国际主流</h3>
+        <div class="agent-list">
+          <div class="agent-row"><span class="agent-name">Claude Code</span><span class="agent-note">Anthropic</span></div>
+          <div class="agent-row"><span class="agent-name">Codex</span><span class="agent-note">OpenAI</span></div>
+          <div class="agent-row"><span class="agent-name">Cursor</span><span class="agent-note">Cursor CLI</span></div>
+          <div class="agent-row"><span class="agent-name">OpenCode</span><span class="agent-note">SST</span></div>
+          <div class="agent-row"><span class="agent-name">Grok</span><span class="agent-note">xAI</span></div>
+          <div class="agent-row"><span class="agent-name">Gemini CLI</span><span class="agent-note">Google</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="footnote">只要求对应 CLI 已安装并登录。雪獒通过 ACP 协议与之通信，不修改你的任何配置。</p>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">为并行而生的控制台</h2>
+      <p class="section-sub">不是又一个终端标签页，是一个真正能同时盯住所有干活的调度台。</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 11h18"/></svg></div>
+        <h3 class="feature-title">每人一个独立工作区</h3>
+        <p class="feature-body">每个 AI 拿到自己的 git worktree，改动互不干扰，谁也不会踩到谁的代码。</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M7 8 3 12l4 4"/><path d="m17 8 4 4-4 4"/></svg></div>
+        <h3 class="feature-title">结果集中对比</h3>
+        <p class="feature-body">所有任务的输出、diff、终端记录汇总在一个界面里，一眼比出哪个方案更好。</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/></svg></div>
+        <h3 class="feature-title">聊天或终端，随你</h3>
+        <p class="feature-body">既能像 IDE 一样和 AI 对话，也能直接接管它的终端手动敲命令。</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="9" r="2.4"/><path d="M6 8.4v7.2"/><path d="M8.4 6h5.2A2.4 2.4 0 0 1 16 8.4v.2"/></svg></div>
+        <h3 class="feature-title">原生 Git 集成</h3>
+        <p class="feature-body">分支、提交、diff 一应俱全，AI 的改动随时可以审阅再合入主线。</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4"/><rect x="6" y="7" width="12" height="6" rx="1.6"/><path d="M12 13v3a4 4 0 0 0 4 4"/></svg></div>
+        <h3 class="feature-title">可扩展</h3>
+        <p class="feature-body">主题、编辑器、面板、语言包都可以用插件装进雪獒。</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.5 5.5h3"/><path d="M10.8 18.5h2.4"/></svg></div>
+        <h3 class="feature-title">随处可用</h3>
+        <p class="feature-body">桌面端之外还有手机伴侣，随时查看进度、派发新任务。</p>
+      </div>
+    </div>
+
+    <div class="console">
+      <div class="console-bar">
+        <span class="console-dot"></span><span class="console-dot"></span><span class="console-dot"></span>
+        <span class="console-title">雪獒 · 中央控制台</span>
+      </div>
+      <div class="console-body">
+        <div class="console-side">
+          <h4 class="console-side-title">工作区</h4>
+          <div class="console-workspace active">acme-web<span class="branch">feature/checkout-v2</span></div>
+          <div class="console-workspace">acme-api<span class="branch">fix/eu-promo</span></div>
+          <div class="console-workspace">acme-docs<span class="branch">chore/readme</span></div>
+        </div>
+        <div class="console-main">
+          <div class="console-task">
+            <div class="console-task-head">
+              <span class="console-task-title">收紧下单地址校验</span>
+              <span class="console-agent">WorkBuddy Code</span>
+            </div>
+            <div class="console-status">正在运行 · 已修改 3 个文件</div>
+            <div class="console-bar-track"><div class="console-bar-fill" style="width:62%"></div></div>
+          </div>
+          <div class="console-task">
+            <div class="console-task-head">
+              <span class="console-task-title">修复欧盟促销码跳过税费</span>
+              <span class="console-agent">千问办公</span>
+            </div>
+            <div class="console-status">正在运行 · 正在跑测试</div>
+            <div class="console-bar-track"><div class="console-bar-fill" style="width:38%"></div></div>
+          </div>
+          <div class="console-task">
+            <div class="console-task-head">
+              <span class="console-task-title">生成接入文档</span>
+              <span class="console-agent">通义千问</span>
+            </div>
+            <div class="console-status">已完成 · 等待审阅</div>
+            <div class="console-bar-track"><div class="console-bar-fill" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="start">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">三步开始</h2>
+      <p class="section-sub">装上 CLI，登录账号，剩下的交给雪獒。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3 class="step-title">安装并登录你的 AI</h3>
+        <p class="step-body">装好 codebuddy、qoderclicn、claude 或 codex，登录你自己的账号，用你自己的订阅额度。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3 class="step-title">把任务拆给工人</h3>
+        <p class="step-body">在控制台里描述需求，雪獒自动为每个任务开一个隔离的 worktree，把任务派给对应 AI。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3 class="step-title">集中审阅结果</h3>
+        <p class="step-body">所有 AI 干完活回到同一个界面，你在这里对比输出、挑出最佳方案并合入代码。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container cta">
+    <h2 class="cta-title">别再在终端标签页之间手忙脚乱</h2>
+    <p class="cta-body">雪獒 免费、开源，今天就能装上用起来。</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary btn-lg" href="https://github.com/justningjx/xueao" target="_blank" rel="noreferrer">下载雪獒</a>
+      <a class="btn btn-lg" href="https://github.com/justningjx/xueao" target="_blank" rel="noreferrer">在 GitHub 上 Star</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">常见问题</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" type="button">雪獒是什么？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>雪獒是一个开源的 AI 编排器。它让多个 AI 编程助手在各自隔离的 git worktree 里并行工作，所有结果集中在一个中央控制台里查看和对比。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">它和 IDE 有什么区别？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>IDE 是为「一个人打字」设计的。雪獒是为「多个人同时干活」设计的——每个 AI 是一个独立工人，各有工作区，你在中间调度。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">支持哪些 AI？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>任何支持 ACP（Agent Client Protocol）的 CLI 都能接。目前包括 Claude Code、Codex、Cursor、OpenCode、Grok、WorkBuddy Code、千问办公、通义千问、Kimi Code、ZCode 等。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">需要哪个模型的订阅？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>用你自己的。雪獒只是启动你本地已登录的 CLI，消耗的仍是你自己的账号额度，雪獒不额外收费。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">git worktree 是怎么隔离的？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>雪獒用 git worktree 为每个任务创建独立目录和分支。多个 AI 同时改代码也不会互相覆盖，任务结束后你再决定合哪个。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">免费吗？开源吗？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>是的，采用 MIT 协议，完全免费开源。代码在 GitHub 上，欢迎提 issue 和 PR。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/zh/"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <rect x="1" y="1" width="22" height="22" rx="6" fill="#101418" stroke="rgba(255,255,255,0.14)"/>
+  <path d="M6.5 9.2 9 5.6l1.9 2.4M17.5 9.2 15 5.6l-1.9 2.4" stroke="#5b9dff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6.6 11.4c0 3.1 2.4 5.4 5.4 5.4s5.4-2.3 5.4-5.4c0-1.5-.6-2.6-1.6-2.6-1 0-1.4.7-2.6.7h-2.4c-1.2 0-1.6-.7-2.6-.7-1 0-1.6 1.1-1.6 2.6Z" fill="#dce8f7" stroke="#5b9dff" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="10" cy="13.6" r="1" fill="#0a0a0a"/>
+  <circle cx="14" cy="13.6" r="1" fill="#0a0a0a"/>
+  <path d="M11.2 16.1h1.6" stroke="#0a0a0a" stroke-width="1" stroke-linecap="round"/>
+</svg><span>雪獒</span></a>
+        <p class="footer-tagline">开源的 AI 编排器。让多个 AI 助手并行干活，结果集中一处查看。</p>
+      </div>
+      <div>
+        <h4 class="footer-col-title">产品</h4>
+        <div class="footer-links">
+          <a href="/zh/#agents">支持的 AI</a>
+          <a href="/zh/#features">文档</a>
+          <a href="/zh/#start">下载</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-col-title">资源</h4>
+        <div class="footer-links">
+          <a href="https://github.com/justningjx/xueao" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/justningjx/xueao/issues" target="_blank" rel="noreferrer">Issues</a>
+          <a href="https://github.com/justningjx/xueao/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT 协议 · 开源</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>雪獒 Xueao · 基于 Orca 构建</span>
+      <span>MIT 协议 · 开源</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(function (button) {
+  button.addEventListener('click', function () {
+    button.parentElement.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>
