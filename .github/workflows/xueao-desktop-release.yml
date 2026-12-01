@@ -9,6 +9,15 @@ on:
         description: 'GitHub Release tag for these installers'
         required: true
         default: 'xueao-v1'
+      platform:
+        description: 'Which desktop platform to build'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - windows
+          - macos
   push:
     tags:
       - 'xueao-v*'
@@ -23,6 +32,10 @@ concurrency:
 jobs:
   build:
     name: Build ${{ matrix.label }}
+    if: >-
+      github.event_name != 'workflow_dispatch' ||
+      inputs.platform == 'all' ||
+      inputs.platform == matrix.label
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     strategy:
