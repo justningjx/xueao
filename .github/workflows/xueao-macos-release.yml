@@ -31,8 +31,8 @@ jobs:
         with:
           node-version: 24
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - name: Install dependencies (x64 + arm64 native modules)
+        run: pnpm install --frozen-lockfile --cpu=current,x64,arm64
 
       - name: Install mobile dependencies
         run: pnpm -C mobile install --frozen-lockfile

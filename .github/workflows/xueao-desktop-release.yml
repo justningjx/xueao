@@ -32,9 +32,11 @@ jobs:
           - os: windows-latest
             label: windows
             target: --win
+            install: pnpm install --frozen-lockfile
           - os: macos-latest
             label: macos
             target: --mac
+            install: pnpm install --frozen-lockfile --cpu=current,x64,arm64
     steps:
       - uses: actions/checkout@v4
 
@@ -47,7 +49,8 @@ jobs:
           node-version: 24
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        shell: bash
+        run: ${{ matrix.install }}
 
       - name: Install mobile dependencies
         run: pnpm -C mobile install --frozen-lockfile
