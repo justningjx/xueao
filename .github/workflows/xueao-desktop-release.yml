@@ -35,7 +35,8 @@ jobs:
             install: pnpm install --frozen-lockfile
           - os: macos-latest
             label: macos
-            target: --mac --arm64 -c.mac.target='[{"target":"dmg","arch":["arm64"]},{"target":"zip","arch":["arm64"]}]'
+            target: --mac --arm64
+            config: config/xueao-mac-arm64.config.cjs
             install: pnpm install --frozen-lockfile --cpu=current,x64,arm64
     steps:
       - uses: actions/checkout@v4
@@ -60,7 +61,7 @@ jobs:
         run: |
           pnpm run build
           node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
-          pnpm exec electron-builder --config config/electron-builder.config.cjs ${{ matrix.target }} --publish never
+          pnpm exec electron-builder --config ${{ matrix.config || 'config/electron-builder.config.cjs' }} ${{ matrix.target }} --publish never
 
       - name: List produced installers
         shell: bash

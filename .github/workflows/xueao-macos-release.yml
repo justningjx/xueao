@@ -44,7 +44,7 @@ jobs:
           # The upstream afterPack hook hard-fails when a cross-arch (x64 on
           # arm64) terminal host cannot serve a PTY. Build the native arm64
           # slice only so the packaged helper can be verified here.
-          pnpm exec electron-builder --config config/electron-builder.config.cjs --mac --arm64 -c.mac.target='[{"target":"dmg","arch":["arm64"]},{"target":"zip","arch":["arm64"]}]' --publish never
+          pnpm exec electron-builder --config config/xueao-mac-arm64.config.cjs --mac --arm64 --publish never
 
       - name: List produced installers
         run: ls -la dist

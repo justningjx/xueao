@@ -17,7 +17,7 @@
 | 平台 | 安装包 | 备注 |
 |---|---|---|
 | Windows | `.exe` | 未签名，SmartScreen 提示时选择「仍要运行」 |
-| macOS | `.dmg` | 未公证，首次启动需在「隐私与安全性」中允许 |
+| macOS | `.dmg` | Apple Silicon (arm64)，未公证，首次启动需在「隐私与安全性」中允许 |
 | Android | `.apk` | 调试签名，允许安装未知来源后可直接安装 |
 | 鸿蒙 HarmonyOS | PWA + ArkTS 壳工程 | 推荐浏览器「添加到桌面」；原生 HAP 需用你的华为账号签名构建，见 [`harmony/`](harmony/) |
 
