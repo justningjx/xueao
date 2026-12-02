@@ -35,7 +35,7 @@ jobs:
             install: pnpm install --frozen-lockfile
           - os: macos-latest
             label: macos
-            target: --mac
+            target: --mac --arm64 -c.mac.target='[{"target":"dmg","arch":["arm64"]},{"target":"zip","arch":["arm64"]}]'
             install: pnpm install --frozen-lockfile --cpu=current,x64,arm64
     steps:
       - uses: actions/checkout@v4
