@@ -6,6 +6,10 @@
 <title>雪獒 — 开源的 AI 编排器</title>
 <meta name="description" content="每个 AI 都是一个独立的「工人」，雪獒给它分配单独的 git worktree。你坐在中央控制台统一调度，所有任务的进度一目了然。" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#08090c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
 <link rel="stylesheet" href="/globals.css" />
 <link rel="alternate" hreflang="x-default" href="/en/" />
 <link rel="alternate" hreflang="en" href="/en/" />
@@ -203,6 +207,7 @@
       <a class="btn btn-primary btn-lg" href="https://github.com/justningjx/xueao/releases/latest" target="_blank" rel="noreferrer">下载雪獒</a>
       <a class="btn btn-lg" href="https://github.com/justningjx/xueao" target="_blank" rel="noreferrer">在 GitHub 上 Star</a>
     </div>
+    <p class="cta-platforms">Windows · macOS · Android 安装包已上架 Releases；鸿蒙可用「添加到桌面」PWA，或自行签名构建 HAP。</p>
   </div>
 </section>
 
@@ -284,6 +289,11 @@ document.querySelectorAll('.faq-q').forEach(function (button) {
     button.parentElement.classList.toggle('open');
   });
 });
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

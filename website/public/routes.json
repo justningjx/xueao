@@ -2,6 +2,8 @@
   "routes": [
     "/",
     "/en/",
-    "/zh/"
+    "/zh/",
+    "/manifest.webmanifest",
+    "/sw.js"
   ]
 }

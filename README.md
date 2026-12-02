@@ -19,10 +19,9 @@
 | Windows | `.exe` | 未签名，SmartScreen 提示时选择「仍要运行」 |
 | macOS | `.dmg` | 未公证，首次启动需在「隐私与安全性」中允许 |
 | Android | `.apk` | 调试签名，允许安装未知来源后可直接安装 |
-| 鸿蒙 HarmonyOS | 暂无原生 HAP | HarmonyOS NEXT 不再兼容 APK；原生包需要华为开发者签名证书 |
+| 鸿蒙 HarmonyOS | PWA + ArkTS 壳工程 | 推荐浏览器「添加到桌面」；原生 HAP 需用你的华为账号签名构建，见 [`harmony/`](harmony/) |
 
-> 鸿蒙说明：本项目上游没有 ArkTS 工程，无法在没有华为开发者账号与签名材料的情况下产出可安装的 `.hap`。
-> 如果使用 HarmonyOS 4 或更早版本，可直接安装上面的 Android APK。
+> 鸿蒙说明：上游没有 ArkTS 工程，完整的编排能力需要桌面版或 Android 版。HarmonyOS 4 及以下可直接安装上面的 Android APK；HarmonyOS NEXT 可用浏览器打开 <https://xueao.dev/zh/> 后选择「添加到桌面」，官网已支持 PWA。仓库内 [`harmony/`](harmony/) 提供了 ArkTS Web 壳工程，用 DevEco Studio 登录华为账号自动签名后即可构建可安装的 `.hap`。GitHub Actions 无法代为签名，因此不提供预签名 HAP。
 
 ---
 

@@ -6,6 +6,10 @@
 <title>Xueao — The open-source AI orchestrator</title>
 <meta name="description" content="Every agent is an independent worker. Xueao gives each one its own git worktree, and you steer them all from a single central console where every task is visible at a glance." />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#08090c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
 <link rel="stylesheet" href="/globals.css" />
 <link rel="alternate" hreflang="x-default" href="/zh/" />
 <link rel="alternate" hreflang="en" href="/en/" />
@@ -203,6 +207,7 @@
       <a class="btn btn-primary btn-lg" href="https://github.com/justningjx/xueao/releases/latest" target="_blank" rel="noreferrer">Download Xueao</a>
       <a class="btn btn-lg" href="https://github.com/justningjx/xueao" target="_blank" rel="noreferrer">Star on GitHub</a>
     </div>
+    <p class="cta-platforms">Windows, macOS and Android installers are on Releases. On HarmonyOS, add this site to your home screen as a PWA, or build a signed HAP yourself.</p>
   </div>
 </section>
 
@@ -284,6 +289,11 @@ document.querySelectorAll('.faq-q').forEach(function (button) {
     button.parentElement.classList.toggle('open');
   });
 });
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

@@ -27,6 +27,8 @@ await mkdir(join(publicDir, 'en'), { recursive: true })
 // The stylesheet is shared by both locales.
 await copyFile(join(siteRoot, 'src', 'app', 'globals.css'), join(publicDir, 'globals.css'))
 await copyFile(join(siteRoot, 'src', 'favicon.svg'), join(publicDir, 'favicon.svg'))
+await copyFile(join(siteRoot, 'src', 'pwa', 'manifest.webmanifest'), join(publicDir, 'manifest.webmanifest'))
+await copyFile(join(siteRoot, 'src', 'pwa', 'sw.js'), join(publicDir, 'sw.js'))
 
 await writeFile(join(publicDir, 'zh', 'index.html'), renderPage('zh', '/zh'), 'utf8')
 await writeFile(join(publicDir, 'en', 'index.html'), renderPage('en', '/en'), 'utf8')
@@ -56,7 +58,7 @@ await writeFile(join(publicDir, 'index.html'), root, 'utf8')
 // A tiny deployment manifest, so a static host knows the routes.
 await writeFile(
   join(publicDir, 'routes.json'),
-  JSON.stringify({ routes: ['/', '/en/', '/zh/'] }, null, 2),
+  JSON.stringify({ routes: ['/', '/en/', '/zh/', '/manifest.webmanifest', '/sw.js'] }, null, 2),
   'utf8'
 )
 

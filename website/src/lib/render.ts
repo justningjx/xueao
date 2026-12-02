@@ -74,6 +74,10 @@ export function renderPage(locale: Locale, pathPrefix: string): string {
 <title>${esc(locale === 'zh' ? '雪獒 — 开源的 AI 编排器' : 'Xueao — The open-source AI orchestrator')}</title>
 <meta name="description" content="${esc(t.hero.subtitle)}" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#08090c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
 <link rel="stylesheet" href="/globals.css" />
 <link rel="alternate" hreflang="x-default" href="${otherPrefix}/" />
 <link rel="alternate" hreflang="en" href="/en/" />
@@ -192,6 +196,7 @@ export function renderPage(locale: Locale, pathPrefix: string): string {
       <a class="btn btn-primary btn-lg" href="${RELEASES_URL}" target="_blank" rel="noreferrer">${esc(t.cta.primary)}</a>
       <a class="btn btn-lg" href="${GITHUB_URL}" target="_blank" rel="noreferrer">${esc(t.cta.secondary)}</a>
     </div>
+    <p class="cta-platforms">${esc(t.cta.platforms)}</p>
   </div>
 </section>
 
@@ -246,6 +251,11 @@ document.querySelectorAll('.faq-q').forEach(function (button) {
     button.parentElement.classList.toggle('open');
   });
 });
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

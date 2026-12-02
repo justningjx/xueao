@@ -1,0 +1,11 @@
+{
+  "modelVersion": "5.0.2",
+  "name": "xueao-harmony",
+  "version": "1.0.0",
+  "description": "Xueao HarmonyOS shell",
+  "main": "",
+  "author": "xueao",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

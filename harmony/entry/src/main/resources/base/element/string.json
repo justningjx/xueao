@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "雪獒鸿蒙入口"
+    },
+    {
+      "name": "ability_desc",
+      "value": "雪獒 — 开源的 AI 编排器"
+    },
+    {
+      "name": "ability_label",
+      "value": "雪獒"
+    }
+  ]
+}

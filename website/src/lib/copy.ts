@@ -50,6 +50,7 @@ export type SiteCopy = {
     body: string
     primary: string
     secondary: string
+    platforms: string
   }
   faq: {
     title: string
@@ -181,7 +182,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       title: '别再在终端标签页之间手忙脚乱',
       body: '雪獒 免费、开源，今天就能装上用起来。',
       primary: '下载雪獒',
-      secondary: '在 GitHub 上 Star'
+      secondary: '在 GitHub 上 Star',
+      platforms: 'Windows · macOS · Android 安装包已上架 Releases；鸿蒙可用「添加到桌面」PWA，或自行签名构建 HAP。'
     },
     faq: {
       title: '常见问题',
@@ -343,7 +345,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       title: 'Stop juggling terminal tabs',
       body: 'Xueao is free, open source, and ready to install today.',
       primary: 'Download Xueao',
-      secondary: 'Star on GitHub'
+      secondary: 'Star on GitHub',
+      platforms: 'Windows, macOS and Android installers are on Releases. On HarmonyOS, add this site to your home screen as a PWA, or build a signed HAP yourself.'
     },
     faq: {
       title: 'Frequently asked questions',
