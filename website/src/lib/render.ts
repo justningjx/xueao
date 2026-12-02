@@ -79,6 +79,7 @@ export function renderPage(locale: Locale, pathPrefix: string): string {
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link rel="stylesheet" href="/globals.css" />
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <link rel="alternate" hreflang="x-default" href="${otherPrefix}/" />
 <link rel="alternate" hreflang="en" href="/en/" />
 <link rel="alternate" hreflang="zh" href="/zh/" />
