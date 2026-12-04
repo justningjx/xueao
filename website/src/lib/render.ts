@@ -36,7 +36,7 @@ const RELEASE_BASE = 'https://github.com/justningjx/xueao/releases/download'
 const DOWNLOADS = {
   windows: `${RELEASE_BASE}/xueao-v1/orca-windows-setup.exe`,
   macos: `${RELEASE_BASE}/xueao-v1/orca-macos-arm64.dmg`,
-  android: `${RELEASE_BASE}/xueao-android-v1/nexus-android-xueao-android-v1.apk`,
+  android: `${RELEASE_BASE}/nexus-android-v1/nexus-android-nexus-android-v1.apk`,
   harmony: '/zh/#download'
 }
 
