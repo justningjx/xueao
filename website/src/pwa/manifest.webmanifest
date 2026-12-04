@@ -1,13 +1,13 @@
 {
-  "name": "雪獒 — 开源的 AI 编排器",
-  "short_name": "雪獒",
+  "name": "灵枢 Nexus — 开源的 AI 编排器",
+  "short_name": "灵枢",
   "description": "让多个 AI 编程助手在隔离的 git worktree 中并行工作，并在统一控制台对比结果。",
   "lang": "zh-CN",
   "start_url": "/zh/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#08090c",
-  "theme_color": "#08090c",
+  "background_color": "#0b0d18",
+  "theme_color": "#0b0d18",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -39,7 +39,7 @@ const root = `<!doctype html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>雪獒 Xueao — 开源的 AI 编排器</title>
+<title>灵枢 Nexus — 开源的 AI 编排器</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="canonical" href="https://xueao.dev/" />
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>

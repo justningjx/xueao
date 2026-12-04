@@ -1,25 +1,27 @@
 /**
- * 雪獒's site styles.
+ * 灵枢 Nexus site styles.
  *
- * The palette follows the same dark, low-chroma direction the desktop app uses: one
- * near-black background, a hairline border, one muted foreground and one accent. The
- * accent is a cold blue so the snow in the name reads on screen.
+ * A deep-space canvas with cyan → indigo → magenta neon accents, echoing a hub
+ * that fans out to many agents. Inspired by the modern AI platforms' visual language.
  */
 
 :root {
-  --bg: #0a0a0a;
-  --bg-raised: #111111;
-  --bg-inset: #0d0d0d;
-  --fg: #f0f0f0;
-  --fg-muted: #acacac;
-  --fg-subtle: #6e6e6e;
-  --border: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --accent: #5b9dff;
-  --accent-dim: rgba(91, 157, 255, 0.14);
-  --accent-line: rgba(91, 157, 255, 0.35);
-  --radius: 12px;
-  --radius-sm: 8px;
+  --bg: #0b0d18;
+  --bg-raised: #121526;
+  --bg-inset: #0e1120;
+  --fg: #f4f6ff;
+  --fg-muted: #a6adc9;
+  --fg-subtle: #6e7696;
+  --border: rgba(148, 163, 210, 0.14);
+  --border-strong: rgba(148, 163, 210, 0.26);
+  --accent: #818cf8;
+  --accent-cyan: #22d3ee;
+  --accent-pink: #e879f9;
+  --accent-dim: rgba(129, 140, 248, 0.14);
+  --accent-line: rgba(129, 140, 248, 0.4);
+  --neon: linear-gradient(100deg, #22d3ee 0%, #818cf8 50%, #e879f9 100%);
+  --radius: 14px;
+  --radius-sm: 9px;
   --max-width: 1120px;
   --font-sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
     'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
@@ -95,9 +97,10 @@ button {
   display: inline-block;
   margin-bottom: 18px;
   padding: 4px 10px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--accent-line);
   border-radius: 999px;
-  color: var(--fg-muted);
+  color: var(--accent-cyan);
+  background: var(--accent-dim);
   font-size: 12px;
   letter-spacing: 0.04em;
 }
@@ -109,7 +112,7 @@ button {
   top: 0;
   z-index: 50;
   border-bottom: 1px solid var(--border);
-  background: rgba(10, 10, 10, 0.82);
+  background: rgba(11, 13, 24, 0.82);
   backdrop-filter: blur(12px);
 }
 
@@ -199,14 +202,16 @@ button {
 }
 
 .btn-primary {
-  background: var(--fg);
-  border-color: var(--fg);
-  color: #0a0a0a;
+  background: var(--neon);
+  border-color: transparent;
+  color: #0b0d18;
+  font-weight: 600;
+  box-shadow: 0 4px 24px rgba(129, 140, 248, 0.3);
 }
 
 .btn-primary:hover {
-  background: #fff;
-  border-color: #fff;
+  filter: brightness(1.1);
+  box-shadow: 0 6px 32px rgba(129, 140, 248, 0.45);
 }
 
 .btn-lg {
@@ -237,7 +242,7 @@ button {
   width: 1000px;
   height: 700px;
   transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, rgba(91, 157, 255, 0.16), transparent 62%);
+  background: radial-gradient(ellipse at 50% 20%, rgba(129,140,248,0.22), rgba(34,211,238,0.08) 40%, transparent 70%);
   pointer-events: none;
 }
 
@@ -767,5 +772,138 @@ button {
 
   .footer-inner {
     flex-direction: column;
+  }
+}
+
+/* ---------- neon hero title & download centre ---------- */
+
+.hero-title {
+  background: linear-gradient(100deg, #f4f6ff 10%, #a5b4fc 55%, #f0abfc 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-value {
+  background: var(--neon);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.download-section {
+  background: radial-gradient(ellipse at 50% 0%, rgba(34, 211, 238, 0.09), transparent 55%),
+    radial-gradient(ellipse at 80% 100%, rgba(232, 121, 249, 0.07), transparent 55%);
+}
+
+.version-pill {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 5px 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--accent-dim);
+  color: var(--accent-cyan);
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.download-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(18, 21, 38, 0.9), rgba(11, 13, 24, 0.9));
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.download-card:hover {
+  border-color: var(--accent-line);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(129, 140, 248, 0.14);
+}
+
+.download-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 8px;
+  border-radius: 11px;
+  font-size: 22px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-line);
+}
+
+.download-icon.win { color: #22d3ee; }
+.download-icon.mac { color: #a5b4fc; }
+.download-icon.android { color: #6ee7b7; }
+.download-icon.harmony { color: #f0abfc; }
+
+.download-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.download-detail {
+  margin: 0 0 10px;
+  color: var(--fg-muted);
+  font-size: 13px;
+}
+
+.btn-download {
+  width: 100%;
+  background: var(--neon);
+  border-color: transparent;
+  color: #0b0d18;
+  font-weight: 600;
+  box-shadow: 0 4px 20px rgba(129, 140, 248, 0.25);
+}
+
+.btn-download:hover {
+  filter: brightness(1.1);
+  background: var(--neon);
+}
+
+.download-note {
+  margin: 8px 0 0;
+  color: var(--fg-subtle);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.checksum-note {
+  margin: 22px 0 0;
+  color: var(--fg-subtle);
+  font-size: 12px;
+  text-align: center;
+}
+
+.cta {
+  position: relative;
+  padding: 56px 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(129, 140, 248, 0.14), transparent 70%),
+    var(--bg-raised);
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .download-grid {
+    grid-template-columns: 1fr;
+  }
+  .cta {
+    padding: 36px 20px;
   }
 }

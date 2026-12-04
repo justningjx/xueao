@@ -1,6 +1,6 @@
-name: 雪獒 Android APK
+name: 灵枢 Nexus Android APK
 
-# Builds the Expo-based 雪獒 mobile client as an installable APK and publishes it
+# Builds the Expo-based Nexus mobile client as an installable APK and publishes it
 # to GitHub Releases. Uses a local debug signing key because no Play upload key
 # is configured in this fork; the APK is installable on any Android device.
 on:
@@ -63,12 +63,12 @@ jobs:
           find android/app/build/outputs/apk -name '*.apk' -type f -print
           apk="$(find android/app/build/outputs/apk -name '*.apk' -type f | head -n 1)"
           test -n "$apk" || { echo "No APK produced"; exit 1; }
-          cp "$apk" "../artifacts/xueao-android-${{ github.event.inputs.release_tag || github.ref_name }}.apk"
+          cp "$apk" "../artifacts/nexus-android-${{ github.event.inputs.release_tag || github.ref_name }}.apk"
           sha256sum "../artifacts/"*.apk > "../artifacts/SHA256SUMS.txt"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: xueao-android
+          name: nexus-android
           path: artifacts/
           if-no-files-found: error
 
@@ -79,15 +79,15 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: xueao-android
+          name: nexus-android
           path: artifacts
 
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.inputs.release_tag || github.ref_name }}
-          name: 雪獒 Android 版 ${{ github.event.inputs.release_tag || github.ref_name }}
+          name: 灵枢 Nexus Android 版 ${{ github.event.inputs.release_tag || github.ref_name }}
           body: |
-            雪獒移动客户端 APK，可直接安装在 Android 8 及以上设备。
+            灵枢 Nexus 移动客户端 APK，可直接安装在 Android 8 及以上设备。
 
             该构建未使用 Google Play 上传密钥，使用本地调试签名；首次安装需要在系统中允许“安装未知来源应用”。
           files: |

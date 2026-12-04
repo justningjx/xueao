@@ -8,14 +8,14 @@ const esc = (value: string): string =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
 
-/** The snowhound mark: a stylised head in a rounded square. */
+/** The Nexus mark: a central hub connected to four agents, in a neon gradient. */
 const BRAND_MARK = `<svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-  <rect x="1" y="1" width="22" height="22" rx="6" fill="#101418" stroke="rgba(255,255,255,0.14)"/>
-  <path d="M6.5 9.2 9 5.6l1.9 2.4M17.5 9.2 15 5.6l-1.9 2.4" stroke="#5b9dff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M6.6 11.4c0 3.1 2.4 5.4 5.4 5.4s5.4-2.3 5.4-5.4c0-1.5-.6-2.6-1.6-2.6-1 0-1.4.7-2.6.7h-2.4c-1.2 0-1.6-.7-2.6-.7-1 0-1.6 1.1-1.6 2.6Z" fill="#dce8f7" stroke="#5b9dff" stroke-width="1.1" stroke-linejoin="round"/>
-  <circle cx="10" cy="13.6" r="1" fill="#0a0a0a"/>
-  <circle cx="14" cy="13.6" r="1" fill="#0a0a0a"/>
-  <path d="M11.2 16.1h1.6" stroke="#0a0a0a" stroke-width="1" stroke-linecap="round"/>
+  <defs><linearGradient id="nxm" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#22d3ee"/><stop offset="0.5" stop-color="#818cf8"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs>
+  <rect x="0.5" y="0.5" width="23" height="23" rx="7" fill="#0b0d18" stroke="rgba(255,255,255,0.12)"/>
+  <path d="M12 7.5v3M12 13.5v3M7.5 12h3M13.5 12h3" stroke="url(#nxm)" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="12" cy="5.6" r="1.5" fill="#22d3ee"/><circle cx="18.4" cy="12" r="1.5" fill="#818cf8"/><circle cx="12" cy="18.4" r="1.5" fill="#e879f9"/><circle cx="5.6" cy="12" r="1.5" fill="#38bdf8"/>
+  <circle cx="12" cy="12" r="3.6" fill="#0b0d18" stroke="url(#nxm)" stroke-width="1.6"/>
+  <circle cx="12" cy="12" r="1.4" fill="url(#nxm)"/>
 </svg>`
 
 const ICONS: Record<string, string> = {
@@ -30,7 +30,15 @@ const ICONS: Record<string, string> = {
 const PLUS = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`
 
 const GITHUB_URL = 'https://github.com/justningjx/xueao'
-const RELEASES_URL = `${GITHUB_URL}/releases/latest`
+// Direct asset links: clicking a download button starts the file transfer right
+// away instead of taking the visitor to a GitHub Releases page.
+const RELEASE_BASE = 'https://github.com/justningjx/xueao/releases/download'
+const DOWNLOADS = {
+  windows: `${RELEASE_BASE}/xueao-v1/orca-windows-setup.exe`,
+  macos: `${RELEASE_BASE}/xueao-v1/orca-macos-arm64.dmg`,
+  android: `${RELEASE_BASE}/xueao-android-v1/nexus-android-xueao-android-v1.apk`,
+  harmony: '/zh/#download'
+}
 
 /** The workspace sample shown in the console mock, per language. */
 const CONSOLE_SAMPLE: Record<Locale, { workspaces: { name: string; branch: string }[]; tasks: { title: string; agent: string; status: string; width: number }[] }> = {
@@ -71,11 +79,11 @@ export function renderPage(locale: Locale, pathPrefix: string): string {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${esc(locale === 'zh' ? '雪獒 — 开源的 AI 编排器' : 'Xueao — The open-source AI orchestrator')}</title>
+<title>${esc(locale === 'zh' ? '灵枢 Nexus — 开源的 AI 编排器' : 'Nexus — The open-source AI orchestrator')}</title>
 <meta name="description" content="${esc(t.hero.subtitle)}" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#08090c" />
+<meta name="theme-color" content="#0b0d18" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link rel="stylesheet" href="/globals.css" />
@@ -87,11 +95,11 @@ export function renderPage(locale: Locale, pathPrefix: string): string {
 <body>
 <nav class="nav">
   <div class="container nav-inner">
-    <a class="brand" href="${pathPrefix}/">${BRAND_MARK}<span>${esc(locale === 'zh' ? '雪獒' : 'Xueao')}</span></a>
+    <a class="brand" href="${pathPrefix}/">${BRAND_MARK}<span>${esc(locale === 'zh' ? '灵枢' : 'Nexus')}</span></a>
     <div class="nav-links">
       <a href="${pathPrefix}/#agents">${esc(t.nav.agents)}</a>
       <a href="${pathPrefix}/#features">${esc(t.nav.docs)}</a>
-      <a href="${pathPrefix}/#start">${esc(t.nav.download)}</a>
+      <a href="${pathPrefix}/#download">${esc(t.nav.download)}</a>
     </div>
     <div class="nav-right">
       <a class="btn btn-ghost" href="${GITHUB_URL}" target="_blank" rel="noreferrer">${esc(t.nav.github)}</a>
@@ -106,7 +114,7 @@ export function renderPage(locale: Locale, pathPrefix: string): string {
     <h1 class="hero-title">${esc(t.hero.title)}</h1>
     <p class="hero-sub">${esc(t.hero.subtitle)}</p>
     <div class="hero-actions">
-      <a class="btn btn-primary btn-lg" href="${pathPrefix}/#start">${esc(t.hero.primaryCta)}</a>
+      <a class="btn btn-primary btn-lg" href="${pathPrefix}/#download">${esc(t.hero.primaryCta)}</a>
       <a class="btn btn-lg" href="${GITHUB_URL}" target="_blank" rel="noreferrer">${esc(t.hero.secondaryCta)}</a>
     </div>
     <p class="hero-note">${esc(t.hero.note)}</p>
@@ -151,7 +159,7 @@ export function renderPage(locale: Locale, pathPrefix: string): string {
     <div class="console">
       <div class="console-bar">
         <span class="console-dot"></span><span class="console-dot"></span><span class="console-dot"></span>
-        <span class="console-title">${esc(locale === 'zh' ? '雪獒 · 中央控制台' : 'Xueao · Central console')}</span>
+        <span class="console-title">${esc(locale === 'zh' ? '灵枢 · 中央控制台' : 'Nexus · Central console')}</span>
       </div>
       <div class="console-body">
         <div class="console-side">
@@ -170,6 +178,47 @@ export function renderPage(locale: Locale, pathPrefix: string): string {
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section download-section" id="download">
+  <div class="container">
+    <div class="section-head">
+      <span class="version-pill">${esc(t.downloads.latest)} · ${esc(t.downloads.version)}</span>
+      <h2 class="section-title">${esc(t.downloads.title)}</h2>
+      <p class="section-sub">${esc(t.downloads.subtitle)}</p>
+    </div>
+    <div class="download-grid">
+      <div class="download-card">
+        <div class="download-icon win">▣</div>
+        <h3 class="download-name">${esc(t.downloads.windows.name)}</h3>
+        <p class="download-detail">${esc(t.downloads.windows.detail)}</p>
+        <a class="btn btn-download" href="${DOWNLOADS.windows}" download>${esc(t.downloads.windows.button)}</a>
+        <p class="download-note">${esc(t.downloads.windows.note)}</p>
+      </div>
+      <div class="download-card">
+        <div class="download-icon mac">◈</div>
+        <h3 class="download-name">${esc(t.downloads.macos.name)}</h3>
+        <p class="download-detail">${esc(t.downloads.macos.detail)}</p>
+        <a class="btn btn-download" href="${DOWNLOADS.macos}" download>${esc(t.downloads.macos.button)}</a>
+        <p class="download-note">${esc(t.downloads.macos.note)}</p>
+      </div>
+      <div class="download-card">
+        <div class="download-icon android">◉</div>
+        <h3 class="download-name">${esc(t.downloads.android.name)}</h3>
+        <p class="download-detail">${esc(t.downloads.android.detail)}</p>
+        <a class="btn btn-download" href="${DOWNLOADS.android}" download>${esc(t.downloads.android.button)}</a>
+        <p class="download-note">${esc(t.downloads.android.note)}</p>
+      </div>
+      <div class="download-card">
+        <div class="download-icon harmony">✦</div>
+        <h3 class="download-name">${esc(t.downloads.harmony.name)}</h3>
+        <p class="download-detail">${esc(t.downloads.harmony.detail)}</p>
+        <a class="btn btn-download" href="${DOWNLOADS.harmony}">${esc(t.downloads.harmony.button)}</a>
+        <p class="download-note">${esc(t.downloads.harmony.note)}</p>
+      </div>
+    </div>
+    <p class="checksum-note">${esc(t.downloads.checksum)}</p>
   </div>
 </section>
 
@@ -194,7 +243,7 @@ export function renderPage(locale: Locale, pathPrefix: string): string {
     <h2 class="cta-title">${esc(t.cta.title)}</h2>
     <p class="cta-body">${esc(t.cta.body)}</p>
     <div class="cta-actions">
-      <a class="btn btn-primary btn-lg" href="${RELEASES_URL}" target="_blank" rel="noreferrer">${esc(t.cta.primary)}</a>
+      <a class="btn btn-primary btn-lg" href="${pathPrefix}/#download">${esc(t.cta.primary)}</a>
       <a class="btn btn-lg" href="${GITHUB_URL}" target="_blank" rel="noreferrer">${esc(t.cta.secondary)}</a>
     </div>
     <p class="cta-platforms">${esc(t.cta.platforms)}</p>
@@ -219,7 +268,7 @@ export function renderPage(locale: Locale, pathPrefix: string): string {
   <div class="container">
     <div class="footer-inner">
       <div class="footer-brand">
-        <a class="brand" href="${pathPrefix}/">${BRAND_MARK}<span>${esc(locale === 'zh' ? '雪獒' : 'Xueao')}</span></a>
+        <a class="brand" href="${pathPrefix}/">${BRAND_MARK}<span>${esc(locale === 'zh' ? '灵枢' : 'Nexus')}</span></a>
         <p class="footer-tagline">${esc(t.footer.tagline)}</p>
       </div>
       <div>
@@ -227,7 +276,7 @@ export function renderPage(locale: Locale, pathPrefix: string): string {
         <div class="footer-links">
           <a href="${pathPrefix}/#agents">${esc(t.nav.agents)}</a>
           <a href="${pathPrefix}/#features">${esc(t.nav.docs)}</a>
-          <a href="${pathPrefix}/#start">${esc(t.nav.download)}</a>
+          <a href="${pathPrefix}/#download">${esc(t.nav.download)}</a>
         </div>
       </div>
       <div>

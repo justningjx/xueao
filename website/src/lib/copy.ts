@@ -1,5 +1,5 @@
 /**
- * 雪獒's site copy, in Chinese and English.
+ * 灵枢's site copy, in Chinese and English.
  *
  * Every string the site renders lives here, so the two languages cannot drift apart
  * structurally: a missing translation is a missing key, not a blank line on the page.
@@ -52,6 +52,17 @@ export type SiteCopy = {
     secondary: string
     platforms: string
   }
+  downloads: {
+    title: string
+    subtitle: string
+    version: string
+    latest: string
+    windows: { name: string; detail: string; button: string; note: string }
+    macos: { name: string; detail: string; button: string; note: string }
+    android: { name: string; detail: string; button: string; note: string }
+    harmony: { name: string; detail: string; button: string; note: string }
+    checksum: string
+  }
   faq: {
     title: string
     items: { question: string; answer: string }[]
@@ -69,7 +80,7 @@ export type SiteCopy = {
 export const siteCopy: Record<Locale, SiteCopy> = {
   zh: {
     nav: {
-      product: '雪獒',
+      product: '灵枢',
       agents: '支持的 AI',
       docs: '文档',
       download: '下载',
@@ -80,7 +91,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       eyebrow: '开源 AI 编排器',
       title: '让多个 AI 编程助手在隔离的工作区里并行干活',
       subtitle:
-        '每个 AI 都是一个独立的「工人」，雪獒给它分配单独的 git worktree。你坐在中央控制台统一调度，所有任务的进度一目了然。',
+        '每个 AI 都是一个独立的「工人」，灵枢给它分配单独的 git worktree。你坐在中央控制台统一调度，所有任务的进度一目了然。',
       primaryCta: '立即开始',
       secondaryCta: '查看 GitHub',
       note: '免费开源 · 支持 WorkBuddy、千问办公等国产 AI · macOS / Windows / Linux'
@@ -94,7 +105,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     agents: {
       title: '你的 AI 工具链，都可以在这里并行',
       subtitle:
-        '雪獒不绑定任何一家厂商。装好哪个 CLI，就能在控制台里把它排进队列。',
+        '灵枢不绑定任何一家厂商。装好哪个 CLI，就能在控制台里把它排进队列。',
       groups: [
         {
           title: '国产 AI',
@@ -119,7 +130,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           ]
         }
       ],
-      footnote: '只要求对应 CLI 已安装并登录。雪獒通过 ACP 协议与之通信，不修改你的任何配置。'
+      footnote: '只要求对应 CLI 已安装并登录。灵枢通过 ACP 协议与之通信，不修改你的任何配置。'
     },
     features: {
       title: '为并行而生的控制台',
@@ -148,7 +159,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         {
           icon: 'plugins',
           title: '可扩展',
-          body: '主题、编辑器、面板、语言包都可以用插件装进雪獒。'
+          body: '主题、编辑器、面板、语言包都可以用插件装进灵枢。'
         },
         {
           icon: 'anywhere',
@@ -159,7 +170,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     },
     howItWorks: {
       title: '三步开始',
-      subtitle: '装上 CLI，登录账号，剩下的交给雪獒。',
+      subtitle: '装上 CLI，登录账号，剩下的交给灵枢。',
       steps: [
         {
           step: '01',
@@ -169,7 +180,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         {
           step: '02',
           title: '把任务拆给工人',
-          body: '在控制台里描述需求，雪獒自动为每个任务开一个隔离的 worktree，把任务派给对应 AI。'
+          body: '在控制台里描述需求，灵枢自动为每个任务开一个隔离的 worktree，把任务派给对应 AI。'
         },
         {
           step: '03',
@@ -180,23 +191,54 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     },
     cta: {
       title: '别再在终端标签页之间手忙脚乱',
-      body: '雪獒 免费、开源，今天就能装上用起来。',
-      primary: '下载雪獒',
+      body: '灵枢 免费、开源，今天就能装上用起来。',
+      primary: '下载灵枢',
       secondary: '在 GitHub 上 Star',
-      platforms: 'Windows · macOS · Android 安装包已上架 Releases；鸿蒙可用「添加到桌面」PWA，或自行签名构建 HAP。'
+      platforms: '官网直接下载 · 无需跳转 GitHub · 免费开源'
+    },
+    downloads: {
+      title: '下载灵枢',
+      subtitle: '选择你的平台，点击即下载最新版。所有安装包均由本仓库源码自动构建。',
+      version: 'v1.4.214',
+      latest: '最新版本',
+      windows: {
+        name: 'Windows',
+        detail: 'Windows 10 / 11 · 64 位',
+        button: '下载 .exe 安装包',
+        note: '未签名：SmartScreen 提示时选择「仍要运行」'
+      },
+      macos: {
+        name: 'macOS',
+        detail: 'Apple Silicon (arm64) · macOS 12+',
+        button: '下载 .dmg 安装包',
+        note: '未公证：首次启动在「隐私与安全性」中允许'
+      },
+      android: {
+        name: 'Android',
+        detail: 'Android 8.0+ · 手机伴侣',
+        button: '下载 .apk 安装包',
+        note: '调试签名：允许安装未知来源后即可安装'
+      },
+      harmony: {
+        name: '鸿蒙 HarmonyOS',
+        detail: '添加到桌面即可使用',
+        button: '添加到桌面',
+        note: 'PWA 应用；NEXT 可自行签名构建 HAP'
+      },
+      checksum: '下载后可用 SHA-256 校验文件完整性'
     },
     faq: {
       title: '常见问题',
       items: [
         {
-          question: '雪獒是什么？',
+          question: '灵枢是什么？',
           answer:
-            '雪獒是一个开源的 AI 编排器。它让多个 AI 编程助手在各自隔离的 git worktree 里并行工作，所有结果集中在一个中央控制台里查看和对比。'
+            '灵枢是一个开源的 AI 编排器。它让多个 AI 编程助手在各自隔离的 git worktree 里并行工作，所有结果集中在一个中央控制台里查看和对比。'
         },
         {
           question: '它和 IDE 有什么区别？',
           answer:
-            'IDE 是为「一个人打字」设计的。雪獒是为「多个人同时干活」设计的——每个 AI 是一个独立工人，各有工作区，你在中间调度。'
+            'IDE 是为「一个人打字」设计的。灵枢是为「多个人同时干活」设计的——每个 AI 是一个独立工人，各有工作区，你在中间调度。'
         },
         {
           question: '支持哪些 AI？',
@@ -206,12 +248,12 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         {
           question: '需要哪个模型的订阅？',
           answer:
-            '用你自己的。雪獒只是启动你本地已登录的 CLI，消耗的仍是你自己的账号额度，雪獒不额外收费。'
+            '用你自己的。灵枢只是启动你本地已登录的 CLI，消耗的仍是你自己的账号额度，灵枢不额外收费。'
         },
         {
           question: 'git worktree 是怎么隔离的？',
           answer:
-            '雪獒用 git worktree 为每个任务创建独立目录和分支。多个 AI 同时改代码也不会互相覆盖，任务结束后你再决定合哪个。'
+            '灵枢用 git worktree 为每个任务创建独立目录和分支。多个 AI 同时改代码也不会互相覆盖，任务结束后你再决定合哪个。'
         },
         {
           question: '免费吗？开源吗？',
@@ -226,12 +268,12 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       resources: '资源',
       community: '社区',
       license: 'MIT 协议 · 开源',
-      copyright: '雪獒 Xueao · 基于 Orca 构建'
+      copyright: '灵枢 Nexus · 基于 Orca 构建'
     }
   },
   en: {
     nav: {
-      product: 'Xueao',
+      product: 'Nexus',
       agents: 'Agents',
       docs: 'Docs',
       download: 'Download',
@@ -242,7 +284,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       eyebrow: 'Open-source AI orchestrator',
       title: 'Let multiple AI coding agents work in parallel, each in its own isolated workspace',
       subtitle:
-        'Every agent is an independent worker. Xueao gives each one its own git worktree, and you steer them all from a single central console where every task is visible at a glance.',
+        'Every agent is an independent worker. Nexus gives each one its own git worktree, and you steer them all from a single central console where every task is visible at a glance.',
       primaryCta: 'Get started',
       secondaryCta: 'View on GitHub',
       note: 'Free and open source · Works with WorkBuddy, QwenWork and other CN agents · macOS / Windows / Linux'
@@ -256,7 +298,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     agents: {
       title: 'Your whole AI toolchain, running in parallel',
       subtitle:
-        'Xueao is not tied to any vendor. Install a CLI, sign in, and it is ready to be queued in the console.',
+        'Nexus is not tied to any vendor. Install a CLI, sign in, and it is ready to be queued in the console.',
       groups: [
         {
           title: 'China-made agents',
@@ -282,7 +324,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         }
       ],
       footnote:
-        'Only requires the matching CLI to be installed and signed in. Xueao talks to it over ACP and changes none of your configuration.'
+        'Only requires the matching CLI to be installed and signed in. Nexus talks to it over ACP and changes none of your configuration.'
     },
     features: {
       title: 'A console built for parallelism',
@@ -311,7 +353,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         {
           icon: 'plugins',
           title: 'Extensible',
-          body: 'Themes, editors, panels and language packs can all be installed into Xueao as plugins.'
+          body: 'Themes, editors, panels and language packs can all be installed into Nexus as plugins.'
         },
         {
           icon: 'anywhere',
@@ -322,7 +364,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     },
     howItWorks: {
       title: 'Up in three steps',
-      subtitle: 'Install the CLI, sign in, and let Xueao take it from there.',
+      subtitle: 'Install the CLI, sign in, and let Nexus take it from there.',
       steps: [
         {
           step: '01',
@@ -332,7 +374,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         {
           step: '02',
           title: 'Hand out the work',
-          body: 'Describe the task in the console. Xueao spins up an isolated worktree per task and dispatches it to the right agent.'
+          body: 'Describe the task in the console. Nexus spins up an isolated worktree per task and dispatches it to the right agent.'
         },
         {
           step: '03',
@@ -343,23 +385,54 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     },
     cta: {
       title: 'Stop juggling terminal tabs',
-      body: 'Xueao is free, open source, and ready to install today.',
-      primary: 'Download Xueao',
+      body: 'Nexus is free, open source, and ready to install today.',
+      primary: 'Download Nexus',
       secondary: 'Star on GitHub',
-      platforms: 'Windows, macOS and Android installers are on Releases. On HarmonyOS, add this site to your home screen as a PWA, or build a signed HAP yourself.'
+      platforms: 'Download right here on the site — no GitHub redirect — free and open source'
+    },
+    downloads: {
+      title: 'Download Nexus',
+      subtitle: 'Pick your platform and download the latest build. Every installer is built automatically from this repository.',
+      version: 'v1.4.214',
+      latest: 'Latest version',
+      windows: {
+        name: 'Windows',
+        detail: 'Windows 10 / 11 · 64-bit',
+        button: 'Download .exe installer',
+        note: 'Unsigned: choose "Run anyway" if SmartScreen warns'
+      },
+      macos: {
+        name: 'macOS',
+        detail: 'Apple Silicon (arm64) · macOS 12+',
+        button: 'Download .dmg installer',
+        note: 'Unnotarized: allow it in Privacy & Security on first launch'
+      },
+      android: {
+        name: 'Android',
+        detail: 'Android 8.0+ · mobile companion',
+        button: 'Download .apk',
+        note: 'Debug-signed: allow unknown sources to install'
+      },
+      harmony: {
+        name: 'HarmonyOS',
+        detail: 'Add to home screen to use',
+        button: 'Add to home screen',
+        note: 'PWA app; build a signed HAP yourself on NEXT'
+      },
+      checksum: 'Verify your download with SHA-256'
     },
     faq: {
       title: 'Frequently asked questions',
       items: [
         {
-          question: 'What is Xueao?',
+          question: 'What is Nexus?',
           answer:
-            'Xueao is an open-source AI orchestrator. It runs multiple AI coding agents in parallel, each in its own isolated git worktree, and brings every result to one central console to review and compare.'
+            'Nexus is an open-source AI orchestrator. It runs multiple AI coding agents in parallel, each in its own isolated git worktree, and brings every result to one central console to review and compare.'
         },
         {
           question: 'How is it different from an IDE?',
           answer:
-            'IDEs are built for one person typing. Xueao is built for many people working at once — each agent is an independent worker with its own workspace, and you coordinate from the middle.'
+            'IDEs are built for one person typing. Nexus is built for many people working at once — each agent is an independent worker with its own workspace, and you coordinate from the middle.'
         },
         {
           question: 'Which agents are supported?',
@@ -369,12 +442,12 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         {
           question: 'Do I need a subscription for a specific model?',
           answer:
-            'Just your own. Xueao simply launches the CLI already signed in on your machine, so the usage is billed to your account. Xueao itself charges nothing.'
+            'Just your own. Nexus simply launches the CLI already signed in on your machine, so the usage is billed to your account. Nexus itself charges nothing.'
         },
         {
           question: 'How do the git worktrees isolate work?',
           answer:
-            'Xueao creates a separate directory and branch per task with git worktree. Agents editing code at the same time never overwrite each other, and you decide what to merge afterwards.'
+            'Nexus creates a separate directory and branch per task with git worktree. Agents editing code at the same time never overwrite each other, and you decide what to merge afterwards.'
         },
         {
           question: 'Is it free and open source?',
@@ -389,7 +462,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       resources: 'Resources',
       community: 'Community',
       license: 'MIT licensed · Open source',
-      copyright: 'Xueao 雪獒 · Built on Orca'
+      copyright: 'Nexus 灵枢 · Built on Orca'
     }
   }
 }

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>雪獒 — 开源的 AI 编排器</title>
-<meta name="description" content="每个 AI 都是一个独立的「工人」，雪獒给它分配单独的 git worktree。你坐在中央控制台统一调度，所有任务的进度一目了然。" />
+<title>灵枢 Nexus — 开源的 AI 编排器</title>
+<meta name="description" content="每个 AI 都是一个独立的「工人」，灵枢给它分配单独的 git worktree。你坐在中央控制台统一调度，所有任务的进度一目了然。" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#08090c" />
+<meta name="theme-color" content="#0b0d18" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link rel="stylesheet" href="/globals.css" />
@@ -20,17 +20,17 @@
 <nav class="nav">
   <div class="container nav-inner">
     <a class="brand" href="/zh/"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-  <rect x="1" y="1" width="22" height="22" rx="6" fill="#101418" stroke="rgba(255,255,255,0.14)"/>
-  <path d="M6.5 9.2 9 5.6l1.9 2.4M17.5 9.2 15 5.6l-1.9 2.4" stroke="#5b9dff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M6.6 11.4c0 3.1 2.4 5.4 5.4 5.4s5.4-2.3 5.4-5.4c0-1.5-.6-2.6-1.6-2.6-1 0-1.4.7-2.6.7h-2.4c-1.2 0-1.6-.7-2.6-.7-1 0-1.6 1.1-1.6 2.6Z" fill="#dce8f7" stroke="#5b9dff" stroke-width="1.1" stroke-linejoin="round"/>
-  <circle cx="10" cy="13.6" r="1" fill="#0a0a0a"/>
-  <circle cx="14" cy="13.6" r="1" fill="#0a0a0a"/>
-  <path d="M11.2 16.1h1.6" stroke="#0a0a0a" stroke-width="1" stroke-linecap="round"/>
-</svg><span>雪獒</span></a>
+  <defs><linearGradient id="nxm" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#22d3ee"/><stop offset="0.5" stop-color="#818cf8"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs>
+  <rect x="0.5" y="0.5" width="23" height="23" rx="7" fill="#0b0d18" stroke="rgba(255,255,255,0.12)"/>
+  <path d="M12 7.5v3M12 13.5v3M7.5 12h3M13.5 12h3" stroke="url(#nxm)" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="12" cy="5.6" r="1.5" fill="#22d3ee"/><circle cx="18.4" cy="12" r="1.5" fill="#818cf8"/><circle cx="12" cy="18.4" r="1.5" fill="#e879f9"/><circle cx="5.6" cy="12" r="1.5" fill="#38bdf8"/>
+  <circle cx="12" cy="12" r="3.6" fill="#0b0d18" stroke="url(#nxm)" stroke-width="1.6"/>
+  <circle cx="12" cy="12" r="1.4" fill="url(#nxm)"/>
+</svg><span>灵枢</span></a>
     <div class="nav-links">
       <a href="/zh/#agents">支持的 AI</a>
       <a href="/zh/#features">文档</a>
-      <a href="/zh/#start">下载</a>
+      <a href="/zh/#download">下载</a>
     </div>
     <div class="nav-right">
       <a class="btn btn-ghost" href="https://github.com/justningjx/xueao" target="_blank" rel="noreferrer">GitHub</a>
@@ -43,9 +43,9 @@
   <div class="container hero-inner">
     <span class="eyebrow">开源 AI 编排器</span>
     <h1 class="hero-title">让多个 AI 编程助手在隔离的工作区里并行干活</h1>
-    <p class="hero-sub">每个 AI 都是一个独立的「工人」，雪獒给它分配单独的 git worktree。你坐在中央控制台统一调度，所有任务的进度一目了然。</p>
+    <p class="hero-sub">每个 AI 都是一个独立的「工人」，灵枢给它分配单独的 git worktree。你坐在中央控制台统一调度，所有任务的进度一目了然。</p>
     <div class="hero-actions">
-      <a class="btn btn-primary btn-lg" href="/zh/#start">立即开始</a>
+      <a class="btn btn-primary btn-lg" href="/zh/#download">立即开始</a>
       <a class="btn btn-lg" href="https://github.com/justningjx/xueao" target="_blank" rel="noreferrer">查看 GitHub</a>
     </div>
     <p class="hero-note">免费开源 · 支持 WorkBuddy、千问办公等国产 AI · macOS / Windows / Linux</p>
@@ -62,7 +62,7 @@
   <div class="container">
     <div class="section-head">
       <h2 class="section-title">你的 AI 工具链，都可以在这里并行</h2>
-      <p class="section-sub">雪獒不绑定任何一家厂商。装好哪个 CLI，就能在控制台里把它排进队列。</p>
+      <p class="section-sub">灵枢不绑定任何一家厂商。装好哪个 CLI，就能在控制台里把它排进队列。</p>
     </div>
     <div class="agent-groups">
       <div class="agent-group">
@@ -88,7 +88,7 @@
         </div>
       </div>
     </div>
-    <p class="footnote">只要求对应 CLI 已安装并登录。雪獒通过 ACP 协议与之通信，不修改你的任何配置。</p>
+    <p class="footnote">只要求对应 CLI 已安装并登录。灵枢通过 ACP 协议与之通信，不修改你的任何配置。</p>
   </div>
 </section>
 
@@ -122,7 +122,7 @@
       <div class="feature">
         <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4"/><rect x="6" y="7" width="12" height="6" rx="1.6"/><path d="M12 13v3a4 4 0 0 0 4 4"/></svg></div>
         <h3 class="feature-title">可扩展</h3>
-        <p class="feature-body">主题、编辑器、面板、语言包都可以用插件装进雪獒。</p>
+        <p class="feature-body">主题、编辑器、面板、语言包都可以用插件装进灵枢。</p>
       </div>
       <div class="feature">
         <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.5 5.5h3"/><path d="M10.8 18.5h2.4"/></svg></div>
@@ -134,7 +134,7 @@
     <div class="console">
       <div class="console-bar">
         <span class="console-dot"></span><span class="console-dot"></span><span class="console-dot"></span>
-        <span class="console-title">雪獒 · 中央控制台</span>
+        <span class="console-title">灵枢 · 中央控制台</span>
       </div>
       <div class="console-body">
         <div class="console-side">
@@ -174,11 +174,52 @@
   </div>
 </section>
 
+<section class="section download-section" id="download">
+  <div class="container">
+    <div class="section-head">
+      <span class="version-pill">最新版本 · v1.4.214</span>
+      <h2 class="section-title">下载灵枢</h2>
+      <p class="section-sub">选择你的平台，点击即下载最新版。所有安装包均由本仓库源码自动构建。</p>
+    </div>
+    <div class="download-grid">
+      <div class="download-card">
+        <div class="download-icon win">▣</div>
+        <h3 class="download-name">Windows</h3>
+        <p class="download-detail">Windows 10 / 11 · 64 位</p>
+        <a class="btn btn-download" href="https://github.com/justningjx/xueao/releases/download/xueao-v1/orca-windows-setup.exe" download>下载 .exe 安装包</a>
+        <p class="download-note">未签名：SmartScreen 提示时选择「仍要运行」</p>
+      </div>
+      <div class="download-card">
+        <div class="download-icon mac">◈</div>
+        <h3 class="download-name">macOS</h3>
+        <p class="download-detail">Apple Silicon (arm64) · macOS 12+</p>
+        <a class="btn btn-download" href="https://github.com/justningjx/xueao/releases/download/xueao-v1/orca-macos-arm64.dmg" download>下载 .dmg 安装包</a>
+        <p class="download-note">未公证：首次启动在「隐私与安全性」中允许</p>
+      </div>
+      <div class="download-card">
+        <div class="download-icon android">◉</div>
+        <h3 class="download-name">Android</h3>
+        <p class="download-detail">Android 8.0+ · 手机伴侣</p>
+        <a class="btn btn-download" href="https://github.com/justningjx/xueao/releases/download/xueao-android-v1/nexus-android-xueao-android-v1.apk" download>下载 .apk 安装包</a>
+        <p class="download-note">调试签名：允许安装未知来源后即可安装</p>
+      </div>
+      <div class="download-card">
+        <div class="download-icon harmony">✦</div>
+        <h3 class="download-name">鸿蒙 HarmonyOS</h3>
+        <p class="download-detail">添加到桌面即可使用</p>
+        <a class="btn btn-download" href="/zh/#download">添加到桌面</a>
+        <p class="download-note">PWA 应用；NEXT 可自行签名构建 HAP</p>
+      </div>
+    </div>
+    <p class="checksum-note">下载后可用 SHA-256 校验文件完整性</p>
+  </div>
+</section>
+
 <section class="section" id="start">
   <div class="container">
     <div class="section-head">
       <h2 class="section-title">三步开始</h2>
-      <p class="section-sub">装上 CLI，登录账号，剩下的交给雪獒。</p>
+      <p class="section-sub">装上 CLI，登录账号，剩下的交给灵枢。</p>
     </div>
     <div class="steps">
       <div class="step">
@@ -189,7 +230,7 @@
       <div class="step">
         <div class="step-num">02</div>
         <h3 class="step-title">把任务拆给工人</h3>
-        <p class="step-body">在控制台里描述需求，雪獒自动为每个任务开一个隔离的 worktree，把任务派给对应 AI。</p>
+        <p class="step-body">在控制台里描述需求，灵枢自动为每个任务开一个隔离的 worktree，把任务派给对应 AI。</p>
       </div>
       <div class="step">
         <div class="step-num">03</div>
@@ -203,12 +244,12 @@
 <section class="section">
   <div class="container cta">
     <h2 class="cta-title">别再在终端标签页之间手忙脚乱</h2>
-    <p class="cta-body">雪獒 免费、开源，今天就能装上用起来。</p>
+    <p class="cta-body">灵枢 免费、开源，今天就能装上用起来。</p>
     <div class="cta-actions">
-      <a class="btn btn-primary btn-lg" href="https://github.com/justningjx/xueao/releases/latest" target="_blank" rel="noreferrer">下载雪獒</a>
+      <a class="btn btn-primary btn-lg" href="/zh/#download">下载灵枢</a>
       <a class="btn btn-lg" href="https://github.com/justningjx/xueao" target="_blank" rel="noreferrer">在 GitHub 上 Star</a>
     </div>
-    <p class="cta-platforms">Windows · macOS · Android 安装包已上架 Releases；鸿蒙可用「添加到桌面」PWA，或自行签名构建 HAP。</p>
+    <p class="cta-platforms">官网直接下载 · 无需跳转 GitHub · 免费开源</p>
   </div>
 </section>
 
@@ -219,12 +260,12 @@
     </div>
     <div class="faq-list">
       <div class="faq-item">
-        <button class="faq-q" type="button">雪獒是什么？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-        <div class="faq-a"><p>雪獒是一个开源的 AI 编排器。它让多个 AI 编程助手在各自隔离的 git worktree 里并行工作，所有结果集中在一个中央控制台里查看和对比。</p></div>
+        <button class="faq-q" type="button">灵枢是什么？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>灵枢是一个开源的 AI 编排器。它让多个 AI 编程助手在各自隔离的 git worktree 里并行工作，所有结果集中在一个中央控制台里查看和对比。</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button">它和 IDE 有什么区别？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-        <div class="faq-a"><p>IDE 是为「一个人打字」设计的。雪獒是为「多个人同时干活」设计的——每个 AI 是一个独立工人，各有工作区，你在中间调度。</p></div>
+        <div class="faq-a"><p>IDE 是为「一个人打字」设计的。灵枢是为「多个人同时干活」设计的——每个 AI 是一个独立工人，各有工作区，你在中间调度。</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button">支持哪些 AI？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -232,11 +273,11 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button">需要哪个模型的订阅？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-        <div class="faq-a"><p>用你自己的。雪獒只是启动你本地已登录的 CLI，消耗的仍是你自己的账号额度，雪獒不额外收费。</p></div>
+        <div class="faq-a"><p>用你自己的。灵枢只是启动你本地已登录的 CLI，消耗的仍是你自己的账号额度，灵枢不额外收费。</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button">git worktree 是怎么隔离的？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-        <div class="faq-a"><p>雪獒用 git worktree 为每个任务创建独立目录和分支。多个 AI 同时改代码也不会互相覆盖，任务结束后你再决定合哪个。</p></div>
+        <div class="faq-a"><p>灵枢用 git worktree 为每个任务创建独立目录和分支。多个 AI 同时改代码也不会互相覆盖，任务结束后你再决定合哪个。</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button">免费吗？开源吗？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -251,13 +292,13 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="brand" href="/zh/"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-  <rect x="1" y="1" width="22" height="22" rx="6" fill="#101418" stroke="rgba(255,255,255,0.14)"/>
-  <path d="M6.5 9.2 9 5.6l1.9 2.4M17.5 9.2 15 5.6l-1.9 2.4" stroke="#5b9dff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M6.6 11.4c0 3.1 2.4 5.4 5.4 5.4s5.4-2.3 5.4-5.4c0-1.5-.6-2.6-1.6-2.6-1 0-1.4.7-2.6.7h-2.4c-1.2 0-1.6-.7-2.6-.7-1 0-1.6 1.1-1.6 2.6Z" fill="#dce8f7" stroke="#5b9dff" stroke-width="1.1" stroke-linejoin="round"/>
-  <circle cx="10" cy="13.6" r="1" fill="#0a0a0a"/>
-  <circle cx="14" cy="13.6" r="1" fill="#0a0a0a"/>
-  <path d="M11.2 16.1h1.6" stroke="#0a0a0a" stroke-width="1" stroke-linecap="round"/>
-</svg><span>雪獒</span></a>
+  <defs><linearGradient id="nxm" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#22d3ee"/><stop offset="0.5" stop-color="#818cf8"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs>
+  <rect x="0.5" y="0.5" width="23" height="23" rx="7" fill="#0b0d18" stroke="rgba(255,255,255,0.12)"/>
+  <path d="M12 7.5v3M12 13.5v3M7.5 12h3M13.5 12h3" stroke="url(#nxm)" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="12" cy="5.6" r="1.5" fill="#22d3ee"/><circle cx="18.4" cy="12" r="1.5" fill="#818cf8"/><circle cx="12" cy="18.4" r="1.5" fill="#e879f9"/><circle cx="5.6" cy="12" r="1.5" fill="#38bdf8"/>
+  <circle cx="12" cy="12" r="3.6" fill="#0b0d18" stroke="url(#nxm)" stroke-width="1.6"/>
+  <circle cx="12" cy="12" r="1.4" fill="url(#nxm)"/>
+</svg><span>灵枢</span></a>
         <p class="footer-tagline">开源的 AI 编排器。让多个 AI 助手并行干活，结果集中一处查看。</p>
       </div>
       <div>
@@ -265,7 +306,7 @@
         <div class="footer-links">
           <a href="/zh/#agents">支持的 AI</a>
           <a href="/zh/#features">文档</a>
-          <a href="/zh/#start">下载</a>
+          <a href="/zh/#download">下载</a>
         </div>
       </div>
       <div>
@@ -278,7 +319,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>雪獒 Xueao · 基于 Orca 构建</span>
+      <span>灵枢 Nexus · 基于 Orca 构建</span>
       <span>MIT 协议 · 开源</span>
     </div>
   </div>
