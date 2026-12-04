@@ -1,4 +1,4 @@
-# 雪獒 Xueao
+# 灵枢 Nexus
 
 > 开源的 AI 编排器。让多个 AI 编程助手在隔离的工作区里并行干活，结果集中在一个界面里查看和对比。
 >
@@ -12,7 +12,7 @@
 
 ## 下载安装 / Downloads
 
-自动化构建产物见 **[GitHub Releases](https://github.com/justningjx/xueao/releases/latest)**。
+官网可直接下载：[**xueao-site.app.workbuddy.host**](https://xueao-site.app.workbuddy.host/?sharecode=WCIR325HER) · 源码构建见 [GitHub Releases](https://github.com/justningjx/xueao/releases/latest)。
 
 | 平台 | 安装包 | 备注 |
 |---|---|---|
@@ -21,35 +21,35 @@
 | Android | `.apk` | 调试签名，允许安装未知来源后可直接安装 |
 | 鸿蒙 HarmonyOS | PWA + ArkTS 壳工程 | 推荐浏览器「添加到桌面」；原生 HAP 需用你的华为账号签名构建，见 [`harmony/`](harmony/) |
 
-> 鸿蒙说明：上游没有 ArkTS 工程，完整的编排能力需要桌面版或 Android 版。HarmonyOS 4 及以下可直接安装上面的 Android APK；HarmonyOS NEXT 可用浏览器打开 <https://xueao.dev/zh/> 后选择「添加到桌面」，官网已支持 PWA。仓库内 [`harmony/`](harmony/) 提供了 ArkTS Web 壳工程，用 DevEco Studio 登录华为账号自动签名后即可构建可安装的 `.hap`。GitHub Actions 无法代为签名，因此不提供预签名 HAP。
+> 鸿蒙说明：上游没有 ArkTS 工程，完整的编排能力需要桌面版或 Android 版。HarmonyOS 4 及以下可直接安装上面的 Android APK；HarmonyOS NEXT 可用浏览器打开 <https://xueao-site.app.workbuddy.host/?sharecode=WCIR325HER> 后选择「添加到桌面」，官网已支持 PWA。仓库内 [`harmony/`](harmony/) 提供了 ArkTS Web 壳工程，用 DevEco Studio 登录华为账号自动签名后即可构建可安装的 `.hap`。GitHub Actions 无法代为签名，因此不提供预签名 HAP。
 
 ---
 
 ## 这是什么 / What this is
 
-**雪獒** 是一个开源的 AI 编排器。它的设计理念很简单：
+**灵枢** 是一个开源的 AI 编排器。它的设计理念很简单：
 
-> 每个 AI 都是一个独立的「工人」，雪獒给每个工人分配单独的工作区（git worktree），你坐在中央控制台统一调度。
+> 每个 AI 都是一个独立的「工人」，灵枢给每个工人分配单独的工作区（git worktree），你坐在中央控制台统一调度。
 
 有了它，你不用再在多个终端窗口之间手忙脚乱地切换，所有任务的进度都一目了然。
 
-**Xueao** is an open-source AI orchestrator. Each agent is an independent worker; Xueao gives
+**Nexus** is an open-source AI orchestrator. Each agent is an independent worker; Nexus gives
 every worker its own git worktree, and you steer them all from a single central console.
 
 ---
 
-## 为什么是「雪獒」/ Why Xueao
+## 为什么是「灵枢」/ Why Nexus
 
-雪獒（xué áo）是青藏高原上的大型犬种，凶猛、敏捷、耐力极强——正是在恶劣环境里成群协作的猎犬。
+灵枢（líng shū），"灵"指智能，"枢"指中枢、枢纽。在《黄帝内经》中，《灵枢》讲的是经络与穴位的连通——正是这套系统把全身各部分协调为一个整体。
 
-我们把这个名字给了这个项目，因为它做的事很像：**一群各自独立的猎犬，在各自的领地里并行追逐，最后把猎物带回同一个主人面前。**
+我们把这个名字给了这个项目，因为它做的事很像：**多个各自独立的 AI，在各自的工作区里并行干活，最终所有结果汇聚到同一个中枢，由你统一调度。**
 
-Orca 是很好的起点，但它诞生于英文世界。雪獒在此基础上做两件事：
+Orca 是很好的起点，但它诞生于英文世界。灵枢在此基础上做两件事：
 
 1. **把国产 AI 变成一等公民** —— WorkBuddy Code、千问办公、通义千问、Kimi Code、ZCode、DeepSeek 等，与 Claude Code / Codex 平起平坐。
 2. **把界面和官网做成中文优先** —— 桌面端、官网、文档全部双语。
 
-Orca is an excellent foundation, but it was born in an English-first world. Xueao builds on it
+Orca is an excellent foundation, but it was born in an English-first world. Nexus builds on it
 by making Chinese-market agents first-class citizens and putting Chinese first in the interface.
 
 ---
@@ -91,7 +91,7 @@ qwen             # 通义千问：登录
 claude           # Claude Code：登录
 ```
 
-> 雪獒 不会替你登录，也不会碰你的账号。它只是启动你本地已登录的 CLI，消耗的仍是你自己的订阅额度。
+> 灵枢 不会替你登录，也不会碰你的账号。它只是启动你本地已登录的 CLI，消耗的仍是你自己的订阅额度。
 
 ### 2. 跑起来
 
@@ -124,7 +124,7 @@ pnpm dev
 Claude Code · Codex · Cursor · OpenCode · Grok · Gemini CLI · Copilot · Cline · Devin ·
 Goose · Kiro · Amp · Kilocode · Mimo · OMP · Kimi 等。
 
-> 只要 CLI 支持 **ACP（Agent Client Protocol）**，就能接进雪獒。
+> 只要 CLI 支持 **ACP（Agent Client Protocol）**，就能接进灵枢。
 
 ---
 
@@ -138,7 +138,7 @@ src/
       workbuddy-dialect.ts      # WorkBuddy 的 ACP 方言
     qwen-office/                # 千问办公启动规格
     workbuddy/                  # WorkBuddy 启动规格
-    agent-cn/                   # 雪獒的国产 AI 注册表
+    agent-cn/                   # 灵枢的国产 AI 注册表
   shared/agent-launch/catalog/
     xueao-tui-agent-config.ts   # 新 agent 的发现与显示名
 overlay/                        # 上游文件的改后版本（推送时覆盖上游路径）
@@ -238,16 +238,16 @@ npx serve public   # 或任意静态服务器
 
 ## 致谢 / Acknowledgements
 
-雪獒建立在 **[Orca](https://github.com/stablyai/orca)** 之上 —— 由 [Stably AI](https://github.com/stablyai)
+灵枢建立在 **[Orca](https://github.com/stablyai/orca)** 之上 —— 由 [Stably AI](https://github.com/stablyai)
 开发的开源 Agent Development Environment。Orca 的架构（ACP 适配层、worktree 隔离、插件系统）
-是雪獒得以存在的基础。本项目遵循其 MIT 协议。
+是灵枢得以存在的基础。本项目遵循其 MIT 协议。
 
-Xueao is built on **[Orca](https://github.com/stablyai/orca)**, the open-source Agent Development
+Nexus is built on **[Orca](https://github.com/stablyai/orca)**, the open-source Agent Development
 Environment by Stably AI. Orca's architecture — the ACP adapter layer, worktree isolation, the
-plugin system — is what makes Xueao possible. This project follows its MIT licence.
+plugin system — is what makes Nexus possible. This project follows its MIT licence.
 
 ---
 
 ## 协议 / License
 
-[MIT](./LICENSE) © 雪獒 Xueao contributors
+[MIT](./LICENSE) © 灵枢 Nexus contributors
