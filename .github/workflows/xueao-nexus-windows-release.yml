@@ -1,0 +1,99 @@
+name: 灵枢 Nexus Windows 桌面版
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'GitHub Release tag'
+        required: true
+        default: 'nexus-desktop-v1'
+  push:
+    tags:
+      - 'nexus-desktop-v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nexus-windows-desktop
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Windows installer
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        shell: bash
+        run: pnpm install --frozen-lockfile
+
+      - name: Install mobile dependencies
+        shell: bash
+        run: pnpm -C mobile install --frozen-lockfile
+
+      - name: Apply 灵枢 Nexus branding
+        shell: bash
+        run: node config/scripts/branding/apply-nexus-brand.mjs
+
+      - name: Build and package
+        shell: bash
+        run: |
+          pnpm run build
+          node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
+          pnpm exec electron-builder --config config/nexus-desktop.config.cjs --win --publish never
+
+      - name: List installers
+        shell: bash
+        run: ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-windows
+          path: |
+            dist/*.exe
+            dist/*.blockmap
+          if-no-files-found: error
+
+  release:
+    name: Publish Windows release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-windows
+          path: artifacts
+
+      - name: Normalize installer name and checksum
+        run: |
+          set -euo pipefail
+          find artifacts -type f -printf '%p %s bytes\n'
+          exe="$(find artifacts -type f -iname '*.exe' | head -n 1)"
+          test -n "$exe" || { echo "No .exe produced"; exit 1; }
+          cp "$exe" "artifacts/lingshu-nexus-windows-setup.exe"
+          sha256sum artifacts/lingshu-nexus-windows-setup.exe > artifacts/SHA256SUMS.txt
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.release_tag || github.ref_name }}
+          name: 灵枢 Nexus 桌面版 ${{ github.event.inputs.release_tag || github.ref_name }}
+          body: |
+            灵枢 Nexus 真正的 Windows 桌面应用安装包（基于 Electron，功能与完整桌面版一致）。
+
+            - 所有品牌标识已从 Orca 替换为灵枢 Nexus。
+            - 未使用上游签名凭据；SmartScreen 可能提示“未知发布者”，选择“仍要运行”即可。
+          files: |
+            artifacts/lingshu-nexus-windows-setup.exe
+            artifacts/SHA256SUMS.txt
+          generate_release_notes: true
