@@ -186,21 +186,21 @@
         <div class="download-icon win">▣</div>
         <h3 class="download-name">Windows</h3>
         <p class="download-detail">Windows 10 / 11 · 64 位</p>
-        <a class="btn btn-download" href="https://github.com/justningjx/xueao/releases/download/xueao-v1/orca-windows-setup.exe" download>下载 .exe 安装包</a>
+        <a class="btn btn-download" href="https://github.com/justningjx/xueao/releases/download/xueao-v1/orca-windows-setup.exe" target="_blank" rel="noopener">下载 .exe 安装包</a>
         <p class="download-note">未签名：SmartScreen 提示时选择「仍要运行」</p>
       </div>
       <div class="download-card">
         <div class="download-icon mac">◈</div>
         <h3 class="download-name">macOS</h3>
         <p class="download-detail">Apple Silicon (arm64) · macOS 12+</p>
-        <a class="btn btn-download" href="https://github.com/justningjx/xueao/releases/download/xueao-v1/orca-macos-arm64.dmg" download>下载 .dmg 安装包</a>
+        <a class="btn btn-download" href="https://github.com/justningjx/xueao/releases/download/xueao-v1/orca-macos-arm64.dmg" target="_blank" rel="noopener">下载 .dmg 安装包</a>
         <p class="download-note">未公证：首次启动在「隐私与安全性」中允许</p>
       </div>
       <div class="download-card">
         <div class="download-icon android">◉</div>
         <h3 class="download-name">Android</h3>
         <p class="download-detail">Android 8.0+ · 手机伴侣</p>
-        <a class="btn btn-download" href="https://github.com/justningjx/xueao/releases/download/nexus-android-v1/nexus-android-nexus-android-v1.apk" download>下载 .apk 安装包</a>
+        <a class="btn btn-download" href="https://github.com/justningjx/xueao/releases/download/nexus-android-v1/nexus-android-nexus-android-v1.apk" target="_blank" rel="noopener">下载 .apk 安装包</a>
         <p class="download-note">调试签名：允许安装未知来源后即可安装</p>
       </div>
       <div class="download-card">
@@ -260,27 +260,27 @@
     </div>
     <div class="faq-list">
       <div class="faq-item">
-        <button class="faq-q" type="button">灵枢是什么？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <h3 class="faq-q">灵枢是什么？</h3>
         <div class="faq-a"><p>灵枢是一个开源的 AI 编排器。它让多个 AI 编程助手在各自隔离的 git worktree 里并行工作，所有结果集中在一个中央控制台里查看和对比。</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button">它和 IDE 有什么区别？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <h3 class="faq-q">它和 IDE 有什么区别？</h3>
         <div class="faq-a"><p>IDE 是为「一个人打字」设计的。灵枢是为「多个人同时干活」设计的——每个 AI 是一个独立工人，各有工作区，你在中间调度。</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button">支持哪些 AI？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <h3 class="faq-q">支持哪些 AI？</h3>
         <div class="faq-a"><p>任何支持 ACP（Agent Client Protocol）的 CLI 都能接。目前包括 Claude Code、Codex、Cursor、OpenCode、Grok、WorkBuddy Code、千问办公、通义千问、Kimi Code、ZCode 等。</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button">需要哪个模型的订阅？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <h3 class="faq-q">需要哪个模型的订阅？</h3>
         <div class="faq-a"><p>用你自己的。灵枢只是启动你本地已登录的 CLI，消耗的仍是你自己的账号额度，灵枢不额外收费。</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button">git worktree 是怎么隔离的？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <h3 class="faq-q">git worktree 是怎么隔离的？</h3>
         <div class="faq-a"><p>灵枢用 git worktree 为每个任务创建独立目录和分支。多个 AI 同时改代码也不会互相覆盖，任务结束后你再决定合哪个。</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button">免费吗？开源吗？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <h3 class="faq-q">免费吗？开源吗？</h3>
         <div class="faq-a"><p>是的，采用 MIT 协议，完全免费开源。代码在 GitHub 上，欢迎提 issue 和 PR。</p></div>
       </div>
     </div>
@@ -326,11 +326,17 @@
 </footer>
 
 <script>
-document.querySelectorAll('.faq-q').forEach(function (button) {
-  button.addEventListener('click', function () {
-    button.parentElement.classList.toggle('open');
+// Shared-preview hosts gate sub-pages by sharecode. Carry it on every internal
+// link so language switching and navigation keep working for a new visitor.
+(function () {
+  var share = new URLSearchParams(location.search).get('sharecode');
+  if (!share) return;
+  document.querySelectorAll('a[href^="/"]').forEach(function (link) {
+    var url = new URL(link.getAttribute('href'), location.origin);
+    url.searchParams.set('sharecode', share);
+    link.setAttribute('href', url.pathname + url.search + url.hash);
   });
-});
+})();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('/sw.js').catch(function () {});

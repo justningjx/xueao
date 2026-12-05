@@ -9,7 +9,7 @@
  *   node src/build.mjs
  */
 
-import { mkdir, writeFile, readFile, copyFile, rm } from 'node:fs/promises'
+import { mkdir, writeFile, readFile, copyFile, rm, readdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -30,6 +30,27 @@ await copyFile(join(siteRoot, 'src', 'favicon.svg'), join(publicDir, 'favicon.sv
 await copyFile(join(siteRoot, 'src', 'pwa', 'manifest.webmanifest'), join(publicDir, 'manifest.webmanifest'))
 await copyFile(join(siteRoot, 'src', 'pwa', 'sw.js'), join(publicDir, 'sw.js'))
 
+// Installers are staged outside public/ so a clean rebuild does not delete them.
+// They are only copied into the published site when INCLUDE_INSTALLERS=1: the
+// ~550 MB set exceeds the static host's upload limit, so a normal build keeps
+// the deploy small and the buttons fall back to the GitHub Releases URLs.
+let staged = 0
+if (process.env.INCLUDE_INSTALLERS === '1') {
+  const releasesDir = join(siteRoot, 'releases')
+  const downloadDir = join(publicDir, 'downloads')
+  await mkdir(downloadDir, { recursive: true })
+  try {
+    for (const name of await readdir(releasesDir)) {
+      if (name.startsWith('.')) continue
+      await copyFile(join(releasesDir, name), join(downloadDir, name))
+      staged += 1
+    }
+  } catch (error) {
+    if (error?.code !== 'ENOENT') throw error
+  }
+}
+console.log(`staged installers: ${staged}`)
+
 await writeFile(join(publicDir, 'zh', 'index.html'), renderPage('zh', '/zh'), 'utf8')
 await writeFile(join(publicDir, 'en', 'index.html'), renderPage('en', '/en'), 'utf8')
 
@@ -43,10 +64,14 @@ const root = `<!doctype html>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="canonical" href="https://xueao.dev/" />
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<meta http-equiv="refresh" content="0; url=/en/" />
 <script>
+  // Preserve the hosting sharecode across the language redirect. On a shared
+  // preview link the sub-pages are gated; without the query string a brand-new
+  // visitor lands on a 403 after being redirected from the root.
+  var share = new URLSearchParams(location.search).get('sharecode');
+  var suffix = share ? '?sharecode=' + encodeURIComponent(share) : '';
   var lang = (navigator.language || 'en').toLowerCase();
-  location.replace(lang.indexOf('zh') === 0 ? '/zh/' : '/en/');
+  location.replace((lang.indexOf('zh') === 0 ? '/zh/' : '/en/') + suffix);
 </script>
 </head>
 <body>

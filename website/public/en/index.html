@@ -186,21 +186,21 @@
         <div class="download-icon win">▣</div>
         <h3 class="download-name">Windows</h3>
         <p class="download-detail">Windows 10 / 11 · 64-bit</p>
-        <a class="btn btn-download" href="https://github.com/justningjx/xueao/releases/download/xueao-v1/orca-windows-setup.exe" download>Download .exe installer</a>
+        <a class="btn btn-download" href="https://github.com/justningjx/xueao/releases/download/xueao-v1/orca-windows-setup.exe" target="_blank" rel="noopener">Download .exe installer</a>
         <p class="download-note">Unsigned: choose &quot;Run anyway&quot; if SmartScreen warns</p>
       </div>
       <div class="download-card">
         <div class="download-icon mac">◈</div>
         <h3 class="download-name">macOS</h3>
         <p class="download-detail">Apple Silicon (arm64) · macOS 12+</p>
-        <a class="btn btn-download" href="https://github.com/justningjx/xueao/releases/download/xueao-v1/orca-macos-arm64.dmg" download>Download .dmg installer</a>
+        <a class="btn btn-download" href="https://github.com/justningjx/xueao/releases/download/xueao-v1/orca-macos-arm64.dmg" target="_blank" rel="noopener">Download .dmg installer</a>
         <p class="download-note">Unnotarized: allow it in Privacy &amp; Security on first launch</p>
       </div>
       <div class="download-card">
         <div class="download-icon android">◉</div>
         <h3 class="download-name">Android</h3>
         <p class="download-detail">Android 8.0+ · mobile companion</p>
-        <a class="btn btn-download" href="https://github.com/justningjx/xueao/releases/download/nexus-android-v1/nexus-android-nexus-android-v1.apk" download>Download .apk</a>
+        <a class="btn btn-download" href="https://github.com/justningjx/xueao/releases/download/nexus-android-v1/nexus-android-nexus-android-v1.apk" target="_blank" rel="noopener">Download .apk</a>
         <p class="download-note">Debug-signed: allow unknown sources to install</p>
       </div>
       <div class="download-card">
@@ -260,27 +260,27 @@
     </div>
     <div class="faq-list">
       <div class="faq-item">
-        <button class="faq-q" type="button">What is Nexus?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <h3 class="faq-q">What is Nexus?</h3>
         <div class="faq-a"><p>Nexus is an open-source AI orchestrator. It runs multiple AI coding agents in parallel, each in its own isolated git worktree, and brings every result to one central console to review and compare.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button">How is it different from an IDE?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <h3 class="faq-q">How is it different from an IDE?</h3>
         <div class="faq-a"><p>IDEs are built for one person typing. Nexus is built for many people working at once — each agent is an independent worker with its own workspace, and you coordinate from the middle.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button">Which agents are supported?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <h3 class="faq-q">Which agents are supported?</h3>
         <div class="faq-a"><p>Any CLI that speaks ACP (Agent Client Protocol). That currently includes Claude Code, Codex, Cursor, OpenCode, Grok, WorkBuddy Code, QwenWork, Qwen Code, Kimi Code, ZCode and more.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button">Do I need a subscription for a specific model?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <h3 class="faq-q">Do I need a subscription for a specific model?</h3>
         <div class="faq-a"><p>Just your own. Nexus simply launches the CLI already signed in on your machine, so the usage is billed to your account. Nexus itself charges nothing.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button">How do the git worktrees isolate work?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <h3 class="faq-q">How do the git worktrees isolate work?</h3>
         <div class="faq-a"><p>Nexus creates a separate directory and branch per task with git worktree. Agents editing code at the same time never overwrite each other, and you decide what to merge afterwards.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button">Is it free and open source?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <h3 class="faq-q">Is it free and open source?</h3>
         <div class="faq-a"><p>Yes — MIT licensed and completely free. The code is on GitHub; issues and pull requests are welcome.</p></div>
       </div>
     </div>
@@ -326,11 +326,17 @@
 </footer>
 
 <script>
-document.querySelectorAll('.faq-q').forEach(function (button) {
-  button.addEventListener('click', function () {
-    button.parentElement.classList.toggle('open');
+// Shared-preview hosts gate sub-pages by sharecode. Carry it on every internal
+// link so language switching and navigation keep working for a new visitor.
+(function () {
+  var share = new URLSearchParams(location.search).get('sharecode');
+  if (!share) return;
+  document.querySelectorAll('a[href^="/"]').forEach(function (link) {
+    var url = new URL(link.getAttribute('href'), location.origin);
+    url.searchParams.set('sharecode', share);
+    link.setAttribute('href', url.pathname + url.search + url.hash);
   });
-});
+})();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('/sw.js').catch(function () {});

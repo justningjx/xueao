@@ -624,28 +624,10 @@ button {
 }
 
 .faq-q {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-  padding: 20px 0;
-  background: none;
-  border: none;
-  text-align: left;
+  margin: 0;
+  padding: 20px 0 8px;
   font-size: 15.5px;
   font-weight: 500;
-  cursor: pointer;
-}
-
-.faq-q svg {
-  flex: none;
-  color: var(--fg-subtle);
-  transition: transform 0.2s;
-}
-
-.faq-item.open .faq-q svg {
-  transform: rotate(45deg);
 }
 
 .faq-a {
@@ -654,13 +636,6 @@ button {
   color: var(--fg-muted);
   font-size: 14.5px;
   line-height: 1.7;
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.25s ease, padding 0.25s ease;
-}
-
-.faq-item.open .faq-a {
-  max-height: 320px;
 }
 
 /* ---------- footer ---------- */
@@ -859,6 +834,9 @@ button {
   margin: 0 0 10px;
   color: var(--fg-muted);
   font-size: 13px;
+  /* Reserve two lines so every card's button starts at the same height,
+     even when one platform's detail wraps and the others do not. */
+  min-height: 2.9em;
 }
 
 .btn-download {

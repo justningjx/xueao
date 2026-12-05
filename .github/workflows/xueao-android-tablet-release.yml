@@ -1,0 +1,112 @@
+name: 灵枢 Nexus 平板 / 桌面版 APK
+
+# Builds the large-screen variant of the Nexus mobile client: same Firebase-compatible
+# package as the phone build, with a tablet app label/version and the
+# android-tablet-desktop config plugin (resizeable activity, large screens declared,
+# configChanges for keyboard/screen/layout changes). Installable on tablets, ChromeOS,
+# DeX desktop mode and desktop emulators; also runs on phones.
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'GitHub Release tag for this APK'
+        required: true
+        default: 'nexus-tablet-v1'
+  push:
+    tags:
+      - 'nexus-tablet-v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xueao-android-tablet-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Tablet / Desktop APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install mobile dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Apply tablet / desktop config
+        run: |
+          set -euo pipefail
+          test -f app.tablet.json
+          test -f plugins/android-tablet-desktop.js
+          cp app.tablet.json app.json
+          echo "app name: $(node -p "require('./app.json').expo.name")"
+
+      - name: Expo prebuild
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Build release APK
+        working-directory: mobile/android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Stage APK
+        working-directory: mobile
+        run: |
+          set -euo pipefail
+          mkdir -p ../artifacts
+          find android/app/build/outputs/apk -name '*.apk' -type f -print
+          apk="$(find android/app/build/outputs/apk -name '*.apk' -type f | head -n 1)"
+          test -n "$apk" || { echo "No APK produced"; exit 1; }
+          cp "$apk" "../artifacts/nexus-android-tablet-${{ github.event.inputs.release_tag || github.ref_name }}.apk"
+          sha256sum "../artifacts/"*.apk > "../artifacts/SHA256SUMS.txt"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-android-tablet
+          path: artifacts/
+          if-no-files-found: error
+
+  release:
+    name: Publish Tablet / Desktop release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-android-tablet
+          path: artifacts
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.release_tag || github.ref_name }}
+          name: 灵枢 Nexus 平板 / 电脑桌面版 ${{ github.event.inputs.release_tag || github.ref_name }}
+          body: |
+            灵枢 Nexus 平板 / 电脑桌面版 APK，面向大屏设备与桌面环境构建。
+
+            适配：安卓平板、ChromeOS、Samsung DeX 等桌面模式、电脑上的安卓模拟器；同时兼容手机。
+
+            该版本启用了大屏声明、可调整大小的多窗口活动，以及键盘 / 屏幕布局变化的配置处理。界面会根据窗口宽度自动切换宽屏布局。
+
+            与手机版使用相同的应用包名（为兼容 Firebase 配置），安装时会覆盖手机版，但功能与数据一致。
+
+            该构建未使用 Google Play 上传密钥，使用本地调试签名；首次安装需要在系统中允许「安装未知来源应用」。
+          files: |
+            artifacts/*.apk
+            artifacts/SHA256SUMS.txt
+          generate_release_notes: true

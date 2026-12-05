@@ -1,6 +1,7 @@
-// Minimal offline cache for the static Xueao site. The installers themselves
-// live on GitHub Releases and are deliberately not cached.
-const CACHE = 'xueao-site-v1'
+// Minimal offline cache for the static Nexus site. Installers are served from
+// /downloads/ and are deliberately excluded — caching hundreds of MB in the
+// browser would waste storage and can break the download.
+const CACHE = 'xueao-site-v2'
 const SHELL = ['/', '/zh/', '/en/', '/globals.css', '/favicon.svg']
 
 self.addEventListener('install', (event) => {
@@ -20,6 +21,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return
+  if (new URL(req.url).pathname.startsWith('/downloads/')) return
   event.respondWith(
     caches.match(req).then((cached) => cached || fetch(req).then((res) => {
       if (res.ok) {

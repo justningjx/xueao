@@ -27,11 +27,10 @@ const ICONS: Record<string, string> = {
   anywhere: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.5 5.5h3"/><path d="M10.8 18.5h2.4"/></svg>`
 }
 
-const PLUS = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`
-
 const GITHUB_URL = 'https://github.com/justningjx/xueao'
-// Direct asset links: clicking a download button starts the file transfer right
-// away instead of taking the visitor to a GitHub Releases page.
+// Installers are published as GitHub Releases. The buttons open the asset URL
+// directly; no `download` attribute, because some mobile browsers ignore it
+// and then appear to do nothing when the link is tapped.
 const RELEASE_BASE = 'https://github.com/justningjx/xueao/releases/download'
 const DOWNLOADS = {
   windows: `${RELEASE_BASE}/xueao-v1/orca-windows-setup.exe`,
@@ -193,21 +192,21 @@ export function renderPage(locale: Locale, pathPrefix: string): string {
         <div class="download-icon win">▣</div>
         <h3 class="download-name">${esc(t.downloads.windows.name)}</h3>
         <p class="download-detail">${esc(t.downloads.windows.detail)}</p>
-        <a class="btn btn-download" href="${DOWNLOADS.windows}" download>${esc(t.downloads.windows.button)}</a>
+        <a class="btn btn-download" href="${DOWNLOADS.windows}" target="_blank" rel="noopener">${esc(t.downloads.windows.button)}</a>
         <p class="download-note">${esc(t.downloads.windows.note)}</p>
       </div>
       <div class="download-card">
         <div class="download-icon mac">◈</div>
         <h3 class="download-name">${esc(t.downloads.macos.name)}</h3>
         <p class="download-detail">${esc(t.downloads.macos.detail)}</p>
-        <a class="btn btn-download" href="${DOWNLOADS.macos}" download>${esc(t.downloads.macos.button)}</a>
+        <a class="btn btn-download" href="${DOWNLOADS.macos}" target="_blank" rel="noopener">${esc(t.downloads.macos.button)}</a>
         <p class="download-note">${esc(t.downloads.macos.note)}</p>
       </div>
       <div class="download-card">
         <div class="download-icon android">◉</div>
         <h3 class="download-name">${esc(t.downloads.android.name)}</h3>
         <p class="download-detail">${esc(t.downloads.android.detail)}</p>
-        <a class="btn btn-download" href="${DOWNLOADS.android}" download>${esc(t.downloads.android.button)}</a>
+        <a class="btn btn-download" href="${DOWNLOADS.android}" target="_blank" rel="noopener">${esc(t.downloads.android.button)}</a>
         <p class="download-note">${esc(t.downloads.android.note)}</p>
       </div>
       <div class="download-card">
@@ -257,7 +256,7 @@ export function renderPage(locale: Locale, pathPrefix: string): string {
     </div>
     <div class="faq-list">
       ${t.faq.items.map((item) => `<div class="faq-item">
-        <button class="faq-q" type="button">${esc(item.question)}${PLUS}</button>
+        <h3 class="faq-q">${esc(item.question)}</h3>
         <div class="faq-a"><p>${esc(item.answer)}</p></div>
       </div>`).join('\n      ')}
     </div>
@@ -296,11 +295,17 @@ export function renderPage(locale: Locale, pathPrefix: string): string {
 </footer>
 
 <script>
-document.querySelectorAll('.faq-q').forEach(function (button) {
-  button.addEventListener('click', function () {
-    button.parentElement.classList.toggle('open');
+// Shared-preview hosts gate sub-pages by sharecode. Carry it on every internal
+// link so language switching and navigation keep working for a new visitor.
+(function () {
+  var share = new URLSearchParams(location.search).get('sharecode');
+  if (!share) return;
+  document.querySelectorAll('a[href^="/"]').forEach(function (link) {
+    var url = new URL(link.getAttribute('href'), location.origin);
+    url.searchParams.set('sharecode', share);
+    link.setAttribute('href', url.pathname + url.search + url.hash);
   });
-});
+})();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('/sw.js').catch(function () {});

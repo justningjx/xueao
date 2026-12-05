@@ -7,10 +7,14 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="canonical" href="https://xueao.dev/" />
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<meta http-equiv="refresh" content="0; url=/en/" />
 <script>
+  // Preserve the hosting sharecode across the language redirect. On a shared
+  // preview link the sub-pages are gated; without the query string a brand-new
+  // visitor lands on a 403 after being redirected from the root.
+  var share = new URLSearchParams(location.search).get('sharecode');
+  var suffix = share ? '?sharecode=' + encodeURIComponent(share) : '';
   var lang = (navigator.language || 'en').toLowerCase();
-  location.replace(lang.indexOf('zh') === 0 ? '/zh/' : '/en/');
+  location.replace((lang.indexOf('zh') === 0 ? '/zh/' : '/en/') + suffix);
 </script>
 </head>
 <body>
