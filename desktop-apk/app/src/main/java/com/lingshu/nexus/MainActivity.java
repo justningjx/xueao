@@ -132,7 +132,7 @@ public class MainActivity extends Activity {
 
             @Override
             public boolean onConsoleMessage(ConsoleMessage consoleMessage) {
-                Log.d(TAG, consoleMessage.message() + " @ " + consoleMessage.sourceLineNumber());
+                Log.d(TAG, consoleMessage.message() + " @ line " + consoleMessage.lineNumber());
                 return true;
             }
         });
