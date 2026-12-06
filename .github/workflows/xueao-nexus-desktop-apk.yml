@@ -1,0 +1,132 @@
+name: 灵枢 Nexus 桌面版 APK（完整桌面界面）
+
+# Builds the FULL desktop UI (the same App.tsx the Windows/macOS Electron app
+# renders) into a static web bundle, then packages that bundle into an Android
+# WebView shell so the complete multi-pane IDE runs on Android computers and
+# large-screen devices. Every user-visible "Orca" string is rebranded to
+# 灵枢 Nexus before bundling.
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'GitHub Release tag for this APK'
+        required: true
+        default: 'nexus-desktop-apk-v1'
+  push:
+    tags:
+      - 'nexus-desktop-apk-v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nexus-desktop-apk
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build desktop UI + WebView APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Apply 灵枢 Nexus branding to renderer UI
+        run: node config/scripts/branding/apply-nexus-brand.mjs
+
+      - name: Build full desktop web UI
+        # vite.web.config.ts bundles web-index.html -> src/web/main.tsx -> the SAME
+        # App.tsx the Windows/macOS Electron app renders. Output: out/web/.
+        run: pnpm run build:web
+
+      - name: Verify desktop UI bundle
+        run: |
+          set -euo pipefail
+          test -f out/web/web-index.html || { echo "Missing web-index.html"; exit 1; }
+          echo "web bundle files: $(find out/web -type f | wc -l)"
+          echo "web bundle size: $(du -sh out/web | cut -f1)"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Stage desktop UI into APK assets
+        run: |
+          set -euo pipefail
+          rm -rf desktop-apk/app/src/main/assets/web
+          mkdir -p desktop-apk/app/src/main/assets/web
+          cp -R out/web/. desktop-apk/app/src/main/assets/web/
+          echo "staged assets: $(find desktop-apk/app/src/main/assets/web -type f | wc -l) files"
+
+      - name: Generate release signing key
+        working-directory: desktop-apk/app
+        run: |
+          keytool -genkeypair -keystore nexus.keystore \
+            -storepass lingshu2026 -keypass lingshu2026 \
+            -alias nexus -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Lingshu Nexus, OU=Nexus, O=Lingshu, L=CN, C=CN"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build signed APK (Gradle)
+        working-directory: desktop-apk
+        run: gradle assembleRelease --no-daemon
+
+      - name: Stage APK and checksum
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          apk="$(find desktop-apk/app/build/outputs/apk -name '*.apk' -type f | head -n 1)"
+          test -n "$apk" || { echo "No APK produced"; exit 1; }
+          TAG="${{ github.event.inputs.release_tag || github.ref_name }}"
+          cp "$apk" "artifacts/lingshu-nexus-desktop-${TAG}.apk"
+          sha256sum artifacts/*.apk > artifacts/SHA256SUMS.txt
+          ls -la artifacts/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-desktop-apk
+          path: artifacts/
+          if-no-files-found: error
+
+  release:
+    name: Publish desktop APK release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-desktop-apk
+          path: artifacts
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.release_tag || github.ref_name }}
+          name: 灵枢 Nexus 桌面版 APK ${{ github.event.inputs.release_tag || github.ref_name }}
+          body: |
+            灵枢 Nexus **完整桌面版** Android APK。
+
+            内置与 Windows/macOS 桌面版**完全相同**的完整 IDE 界面（同一套 App.tsx），
+            以全屏桌面布局运行在安卓电脑 / 大屏设备上，可调整大小的多窗口。
+
+            所有界面文案已由 Orca 全量替换为「灵枢 Nexus」。
+
+            安装：允许「安装未知来源应用」后直接安装。运行时由已配对的灵枢桌面运行时提供（与官方 Web 客户端一致）。
+          files: |
+            artifacts/*.apk
+            artifacts/SHA256SUMS.txt
+          generate_release_notes: true
